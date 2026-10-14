@@ -5,11 +5,16 @@ public class Carta : MonoBehaviour
 {
     //Cuando tenga hecho tambien la ranura, vamos a crear un gameObject de la ranura
     // gameObject ranuraPrefab;
-    private float desSelecCarta=2f;
+    private float desSelecCarta=1f;
+
+    public bool enMano=false;
+    public string tipo;
+    public string mano;
     public bool cartaSel=false;
     public float poder;
     public bool esDiestro;
     private Rigidbody _rigid;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     void Start()
@@ -37,14 +42,25 @@ public class Carta : MonoBehaviour
     // Update is called once per frame
     void OnMouseDown()
     {
-        if (!cartaSel)
-        {
-            SeleccionarCarta();
-            cartaSel=true;
-        }else
-        {
-            NoSeleccionarCarta();
-            cartaSel=false;
+        if(!enMano){
+            if (!cartaSel)
+            {
+                if (GestorCartas.EstaSeleccionada())
+                {
+                    SeleccionarCarta();
+                    cartaSel=true;
+                }
+                else
+                {
+                    SeleccionarCarta();
+                    cartaSel=true;  
+                }
+                
+            }else
+            {
+                NoSeleccionarCarta();
+                cartaSel=false;
+            }
         }
     }
     void Update()
@@ -57,12 +73,9 @@ public class Carta : MonoBehaviour
     {
         transform.position=new Vector3(transform.position.x,transform.position.y + desSelecCarta,transform.position.z);    
     }
-    private void NoSeleccionarCarta()
+    public void NoSeleccionarCarta()
     {
         transform.position=new Vector3(transform.position.x, transform.position.y- desSelecCarta,transform.position.z);
     }
-    public virtual void DefinirTipos()
-    {
-        
-    }
+    
 }

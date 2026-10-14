@@ -1,23 +1,45 @@
 using System.Collections.Generic;
+using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class GestorCartas : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public List<Carta> deck;
-    public GameObject CartaPrefab;
-    private int cantidad=0;
+    
+    public GameObject cartaDaño;
+    public GameObject cartaCura;
+    public static List<Carta> deck;
+    public static bool InicioRonda=true;
+
+    public static int posManoIzq=-1;
+    public static int posManoDer=-1;
+    //public GameObject CartaPrefab;
+    private static int cantidad=0;
     void Start()
     {
+        deck=new List<Carta>();
         for(int i = 0; i < 4; i++)
         {
-            deck.Add(new DañoCarta());
+            GameObject Daño=Instantiate(cartaDaño,new Vector3(-2*(4-i),cartaDaño.transform.position.y,cartaDaño.transform.position.z),Quaternion.identity);
+            Carta c1=Daño.GetComponent<Carta>();
+            //c1.tipo="Daño";
+            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
+            //g1.GetComponent<Text>().text=c1.tipo;
+            deck.Add(c1);
+            cantidad++;
         }  
         for(int i=0;i<4; i++)
         {
-            deck.Add(new CuraCarta());
+            GameObject Cura=Instantiate(cartaCura, new Vector3(2*(4-i),cartaCura.transform.position.y,cartaCura.transform.position.z),Quaternion.identity);
+            Carta c1=Cura.GetComponent<Carta>();
+            //c1.tipo="Cura";
+            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
+            //g1.GetComponent<Text>().text=c1.tipo;
+            deck.Add(c1);
+            cantidad++;
         }
     }
 
@@ -29,23 +51,98 @@ public class GestorCartas : MonoBehaviour
             MostrarPantalla();
         }
     }
+    public static bool EstaSeleccionada()
+    {
+        InicioRonda=false;
+        bool seleccionada=false;
+        int i=0;
+        while (!seleccionada && i<8)
+        {
+            seleccionada=deck[i].cartaSel;
+            i++;   
+        }
+        if (seleccionada)
+        {
+            deck[i-1].NoSeleccionarCarta();
+            deck[i-1].cartaSel=false;
+        }
+        return seleccionada;
+    }
+    public static bool EnviarMano(bool manoDer)
+    {
+        InicioRonda=false;
+        bool seleccionada=false;
+        int i=0;
+        while (!seleccionada && i<8 )
+        {
+            seleccionada=deck[i].cartaSel;
+            i++;
+        }
+        if (seleccionada)
+        {
+            seleccionada=false;
+            if (manoDer)
+            {
+                if (deck[i-1].esDiestro)
+                {
+                    deck[i-1].transform.position=new Vector3(12,1,deck[i-1].transform.position.z);
+                    deck[i-1].enMano=true;
+                    deck[i-1].cartaSel=false;
+                    //deck[i-1].NoSeleccionarCarta();
+                    seleccionada=true;
+                    posManoDer=i-1;
+                }
+            }
+            
+            else
+            {
+                if (!deck[i-1].esDiestro)
+                {
+                    deck[i-1].transform.position=new Vector3(-12,1,deck[i-1].transform.position.z);
+                    deck[i-1].enMano=true;
+                    deck[i-1].cartaSel=false;
+                    //deck[i-1].NoSeleccionarCarta();
+                    seleccionada=true;
+                    posManoIzq=i-1; 
+                }
+                
+
+            }
+
+            if (posManoDer!=-1)
+            {
+                if (posManoIzq!=-1)
+                {
+                    deck[posManoDer].enMano=false;
+                    deck[posManoIzq].enMano=false;
+                    deck[posManoDer].gameObject.SetActive(false);
+                    deck[posManoIzq].gameObject.SetActive(false);
+                    cantidad=cantidad-2;
+                    posManoDer=-1;
+                    posManoIzq=-1;
+                    InicioRonda=true;
+                }               
+            }
+        }
+        
+        return seleccionada;
+    }
+
 
     void MostrarPantalla()
     {
-        for (int i=0;i<8;i++)
+        for (int i=0;i<4;i++)
         {
-            Carta c= deck[i];
-            if (c is DañoCarta)
-            {
-                DañoCarta c1= (DañoCarta) c;
-                c1.DefinirTipos();
-                GameObject carta=Instantiate(c1.gameObject,new Vector3(-6f,-2f+i,0),Quaternion.identity);
-            }else if (c is CuraCarta)
-            {
-                CuraCarta c1= (CuraCarta) c;
-                c1.DefinirTipos();
-                GameObject carta=Instantiate(c1.gameObject,new Vector3(-6f,-2f+i,0),Quaternion.identity);
-            }
+            deck[i].gameObject.SetActive(true);
+            deck[i].transform.position=new Vector3(-2*(4-i),cartaDaño.transform.position.y,cartaDaño.transform.position.z);
+            cantidad++;
+        }
+        for (int i=0;i<4;i++)
+        {
+            deck[i+4].gameObject.SetActive(true);
+            deck[i+4].transform.position=new Vector3(2*(4-i),cartaCura.transform.position.y,cartaCura.transform.position.z);
+            cantidad++;
         }
     }
+    
 }
