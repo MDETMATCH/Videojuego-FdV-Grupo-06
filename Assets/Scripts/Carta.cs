@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using System.Collections.Generic;
+using Object = System.Object;
 
 public class Carta : MonoBehaviour
 {
@@ -15,6 +17,7 @@ public class Carta : MonoBehaviour
     public bool esDiestro;
     private Rigidbody _rigid;
 
+    private GestorCombate gestor;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     void Start()
@@ -42,6 +45,9 @@ public class Carta : MonoBehaviour
     // Update is called once per frame
     void OnMouseDown()
     {
+        if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
+            return;
+        
         if(!enMano){
             if (!cartaSel)
             {

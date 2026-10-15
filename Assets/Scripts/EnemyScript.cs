@@ -20,20 +20,20 @@ public class EnemyScript : MonoBehaviour
     public void RecibirDano(float cantidad){
         vidaActual-=cantidad;
         vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
-
+        Debug.Log("Has hecho " + cantidad + " puntos de da√±o al enemigo");
         if (barraDeVidaUI != null)
         {
             barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
         }
         if (vidaActual <= 0)
         {
-            Morir();
+            //Morir();
         }
     }
     public void Curar(float cantidad){
         vidaActual+=cantidad;
         vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
-
+        Debug.Log("El enemigo se ha curado " + cantidad + " puntos de salud");
         if (barraDeVidaUI != null)
         {
             barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
@@ -42,17 +42,12 @@ public class EnemyScript : MonoBehaviour
     }
     void Morir()
     {
-        Debug.Log("El jugador ha muerto");
-        // AquÌ falta pooling de enemigos probablemente
+        Debug.Log("El enemigo ha muerto");
+        // AquÔøΩ falta pooling de enemigos probablemente
     }
 
     void Update()
     {
-        
-        if (barraDeVidaUI != null)
-        {
-            barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
-        }
     }
 
 }

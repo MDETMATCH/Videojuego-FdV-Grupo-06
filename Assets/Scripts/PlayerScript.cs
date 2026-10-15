@@ -19,20 +19,20 @@ public class PlayerScript : MonoBehaviour
     public void RecibirDano(float cantidad){
         vidaActual-=cantidad;
         vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
-
+        Debug.Log("El enemigo te ha hecho " + cantidad + " puntos de da√±o");
         if (barraDeVidaUI != null)
         {
             barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
         }
         if (vidaActual <= 0)
         {
-            Morir();
+            //Morir();
         }
     }
     public void Curar(float cantidad){
         vidaActual+=cantidad;
         vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
-
+        Debug.Log("Te has curado " + cantidad + " puntos de salud");
         if (barraDeVidaUI != null)
         {
             barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
@@ -42,15 +42,11 @@ public class PlayerScript : MonoBehaviour
     void Morir()
     {
         Debug.Log("El jugador ha muerto");
-        // AquÌ falta
+        // AquÔøΩ falta
     }
 
     void Update()
     {
-      
-        if (barraDeVidaUI != null)
-        {
-            barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
-        }
+
     }
 }
