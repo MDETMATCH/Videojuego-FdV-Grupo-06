@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
@@ -11,7 +9,7 @@ public class GestorCartas : MonoBehaviour
     
     public GameObject cartaDaño;
     public GameObject cartaCura;
-    public static List<Carta> deck;
+    public static List<Carta> baraja;
     public static bool InicioRonda=true;
 
     public static int posManoIzq=-1;
@@ -20,7 +18,7 @@ public class GestorCartas : MonoBehaviour
     private static int cantidad=0;
     void Start()
     {
-        deck=new List<Carta>();
+        baraja=new List<Carta>();
         for(int i = 0; i < 4; i++)
         {
             GameObject Daño=Instantiate(cartaDaño,new Vector3(-2*(4-i),cartaDaño.transform.position.y,cartaDaño.transform.position.z),Quaternion.identity);
@@ -28,7 +26,7 @@ public class GestorCartas : MonoBehaviour
             //c1.tipo="Daño";
             //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
             //g1.GetComponent<Text>().text=c1.tipo;
-            deck.Add(c1);
+            baraja.Add(c1);
             cantidad++;
         }  
         for(int i=0;i<4; i++)
@@ -38,7 +36,7 @@ public class GestorCartas : MonoBehaviour
             //c1.tipo="Cura";
             //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
             //g1.GetComponent<Text>().text=c1.tipo;
-            deck.Add(c1);
+            baraja.Add(c1);
             cantidad++;
         }
     }
@@ -48,7 +46,13 @@ public class GestorCartas : MonoBehaviour
     {
         if (cantidad==0)
         {
-            MostrarPantalla();
+            if (posManoDer==-1)
+            {
+                if (posManoIzq==-1)
+                {
+                    MostrarPantalla();
+                }
+            }
         }
     }
     public static bool EstaSeleccionada()
@@ -58,13 +62,13 @@ public class GestorCartas : MonoBehaviour
         int i=0;
         while (!seleccionada && i<8)
         {
-            seleccionada=deck[i].cartaSel;
+            seleccionada=baraja[i].cartaSel;
             i++;   
         }
         if (seleccionada)
         {
-            deck[i-1].NoSeleccionarCarta();
-            deck[i-1].cartaSel=false;
+            baraja[i-1].NoSeleccionarCarta();
+            baraja[i-1].cartaSel=false;
         }
         return seleccionada;
     }
@@ -75,7 +79,7 @@ public class GestorCartas : MonoBehaviour
         int i=0;
         while (!seleccionada && i<8 )
         {
-            seleccionada=deck[i].cartaSel;
+            seleccionada=baraja[i].cartaSel;
             i++;
         }
         if (seleccionada)
@@ -83,11 +87,11 @@ public class GestorCartas : MonoBehaviour
             seleccionada=false;
             if (manoDer)
             {
-                if (deck[i-1].esDiestro)
+                if (baraja[i-1].esDiestro)
                 {
-                    deck[i-1].transform.position=new Vector3(12,1,deck[i-1].transform.position.z);
-                    deck[i-1].enMano=true;
-                    deck[i-1].cartaSel=false;
+                    baraja[i-1].transform.position=new Vector3(12,1,baraja[i-1].transform.position.z);
+                    baraja[i-1].enMano=true;
+                    baraja[i-1].cartaSel=false;
                     //deck[i-1].NoSeleccionarCarta();
                     seleccionada=true;
                     posManoDer=i-1;
@@ -96,11 +100,11 @@ public class GestorCartas : MonoBehaviour
             
             else
             {
-                if (!deck[i-1].esDiestro)
+                if (!baraja[i-1].esDiestro)
                 {
-                    deck[i-1].transform.position=new Vector3(-12,1,deck[i-1].transform.position.z);
-                    deck[i-1].enMano=true;
-                    deck[i-1].cartaSel=false;
+                    baraja[i-1].transform.position=new Vector3(-12,1,baraja[i-1].transform.position.z);
+                    baraja[i-1].enMano=true;
+                    baraja[i-1].cartaSel=false;
                     //deck[i-1].NoSeleccionarCarta();
                     seleccionada=true;
                     posManoIzq=i-1; 
@@ -113,14 +117,14 @@ public class GestorCartas : MonoBehaviour
             {
                 if (posManoIzq!=-1)
                 {
-                    deck[posManoDer].enMano=false;
-                    deck[posManoIzq].enMano=false;
-                    deck[posManoDer].gameObject.SetActive(false);
-                    deck[posManoIzq].gameObject.SetActive(false);
+                    baraja[posManoDer].enMano=false;
+                    baraja[posManoIzq].enMano=false;
+                    baraja[posManoDer].gameObject.SetActive(false);
+                    baraja[posManoIzq].gameObject.SetActive(false);
                     cantidad=cantidad-2;
+                    InicioRonda=true;
                     posManoDer=-1;
                     posManoIzq=-1;
-                    InicioRonda=true;
                 }               
             }
         }
@@ -133,14 +137,14 @@ public class GestorCartas : MonoBehaviour
     {
         for (int i=0;i<4;i++)
         {
-            deck[i].gameObject.SetActive(true);
-            deck[i].transform.position=new Vector3(-2*(4-i),cartaDaño.transform.position.y,cartaDaño.transform.position.z);
+            baraja[i].gameObject.SetActive(true);
+            baraja[i].transform.position=new Vector3(-2*(4-i),cartaDaño.transform.position.y,cartaDaño.transform.position.z);
             cantidad++;
         }
         for (int i=0;i<4;i++)
         {
-            deck[i+4].gameObject.SetActive(true);
-            deck[i+4].transform.position=new Vector3(2*(4-i),cartaCura.transform.position.y,cartaCura.transform.position.z);
+            baraja[i+4].gameObject.SetActive(true);
+            baraja[i+4].transform.position=new Vector3(2*(4-i),cartaCura.transform.position.y,cartaCura.transform.position.z);
             cantidad++;
         }
     }
