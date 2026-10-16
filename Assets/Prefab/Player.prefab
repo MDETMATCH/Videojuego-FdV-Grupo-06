@@ -60,5 +60,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   vidaMaxima: 100
-  vidaActual: 100
+  vidaActual: 84
   barraDeVidaUI: {fileID: 0}

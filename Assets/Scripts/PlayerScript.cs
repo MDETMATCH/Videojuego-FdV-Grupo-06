@@ -10,9 +10,10 @@ public class PlayerScript : MonoBehaviour
     {
         vidaActual = vidaMaxima;
 
-        if(barraDeVidaUI != null){
-            barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
+        if(barraDeVidaUI == null){
+            barraDeVidaUI= GetComponent<BarraDeVida>();
         }
+        barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
         
     }
 
@@ -20,10 +21,9 @@ public class PlayerScript : MonoBehaviour
         vidaActual-=cantidad;
         vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
         Debug.Log("El enemigo te ha hecho " + cantidad + " puntos de daño");
-        if (barraDeVidaUI != null)
-        {
+        
             barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
-        }
+        
         if (vidaActual <= 0)
         {
             //Morir();
@@ -33,10 +33,9 @@ public class PlayerScript : MonoBehaviour
         vidaActual+=cantidad;
         vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
         Debug.Log("Te has curado " + cantidad + " puntos de salud");
-        if (barraDeVidaUI != null)
-        {
-            barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
-        }
+        
+        barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
+        
 
     }
     void Morir()
@@ -47,6 +46,8 @@ public class PlayerScript : MonoBehaviour
 
     void Update()
     {
-
+        
+        barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
+        
     }
 }

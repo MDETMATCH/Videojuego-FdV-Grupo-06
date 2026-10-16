@@ -60,5 +60,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyScript
   vidaMaxima: 80
-  vidaActual: 80
-  barraDeVidaUI: {fileID: 0}
+  vidaActual: 60
+  barraDeVidaUI: {fileID: 5740537121970612798, guid: 2e45fc8e945d35147902fba618285ce6, type: 3}

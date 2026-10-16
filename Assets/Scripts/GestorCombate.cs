@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 public class GestorCombate : MonoBehaviour
 {
     public static GestorCombate Instance;
@@ -15,7 +16,21 @@ public class GestorCombate : MonoBehaviour
     {
         Instance = this;
     }
-    
+    void Start()
+    {
+        jugador.vidaActual=jugador.vidaMaxima;
+        enemigo.vidaActual=enemigo.vidaMaxima;
+    }
+    /*void Update()
+    {
+        if (jugador.vidaActual==0 || enemigo.vidaActual==0)
+        {
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }*/
+
     public void EjecutarTurnoJugador(float danoCarta, float curaCarta)
     {
         if (!esTurnoJugador || combateTerminado)
@@ -30,7 +45,10 @@ public class GestorCombate : MonoBehaviour
         if (enemigo.vidaActual <= 0)
         {
             Debug.Log("El enemigo ha muerto");
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
             combateTerminado = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
         else
         {
@@ -56,7 +74,10 @@ public class GestorCombate : MonoBehaviour
         if (jugador.vidaActual <= 0)
         {
             combateTerminado = true;
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
             Debug.Log("El jugador ha muerto");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
         else
         {

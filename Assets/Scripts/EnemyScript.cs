@@ -11,9 +11,10 @@ public class EnemyScript : MonoBehaviour
     {
         vidaActual = vidaMaxima;
         
-        if(barraDeVidaUI != null){
-            barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
+        if(barraDeVidaUI == null){
+            barraDeVidaUI= GetComponentInChildren<BarraDeVida>();
         }
+        barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
         
     }
 
@@ -48,6 +49,10 @@ public class EnemyScript : MonoBehaviour
 
     void Update()
     {
+        if (barraDeVidaUI != null)
+        {
+            barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
+        }
     }
 
 }

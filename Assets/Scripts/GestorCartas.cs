@@ -15,9 +15,10 @@ public class GestorCartas : MonoBehaviour
     public static int posManoIzq=-1;
     public static int posManoDer=-1;
     //public GameObject CartaPrefab;
-    private static int cantidad=0;
+    private static int cantidad;
     void Start()
     {
+        cantidad=0;
         baraja=new List<Carta>();
         for(int i = 0; i < 4; i++)
         {

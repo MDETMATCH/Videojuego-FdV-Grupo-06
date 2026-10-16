@@ -46,7 +46,9 @@ public class Carta : MonoBehaviour
     void OnMouseDown()
     {
         if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
-            return;
+        {
+            return;   
+        }
         
         if(!enMano){
             if (!cartaSel)
