@@ -2,57 +2,46 @@ using UnityEngine;
 
 public class EnemyScript : MonoBehaviour
 {
-
     public float vidaMaxima = 80f;
     public float vidaActual;
-    public BarraDeVida barraDeVidaUI;
+
+    public BarraVida3D barraDeVida;
 
     void Start()
     {
         vidaActual = vidaMaxima;
-        
-        if(barraDeVidaUI == null){
-            barraDeVidaUI= GetComponentInChildren<BarraDeVida>();
-        }
-        barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
-        
+        ActualizarVisual();
     }
 
-    public void RecibirDano(float cantidad){
-        vidaActual-=cantidad;
-        vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
+    public void RecibirDano(float cantidad)
+    {
+        vidaActual = Mathf.Clamp(vidaActual - cantidad, 0f, vidaMaxima);
+
         Debug.Log("Has hecho " + cantidad + " puntos de daño al enemigo");
-        if (barraDeVidaUI != null)
+
+        ActualizarVisual();
+
+        if (vidaActual <= 0f)
         {
-            barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
-        }
-        if (vidaActual <= 0)
-        {
-            //Morir();
+            // Morir();
         }
     }
-    public void Curar(float cantidad){
-        vidaActual+=cantidad;
-        vidaActual=Mathf.Clamp(vidaActual, 0, vidaMaxima);
+
+    public void Curar(float cantidad)
+    {
+        vidaActual = Mathf.Clamp(
+            vidaActual + cantidad, 0f, vidaMaxima
+        );
+
         Debug.Log("El enemigo se ha curado " + cantidad + " puntos de salud");
-        if (barraDeVidaUI != null)
-        {
-            barraDeVidaUI.ActualizarVida(vidaActual, vidaMaxima);
-        }
 
+        ActualizarVisual();
     }
-    void Morir()
+
+    public void ActualizarVisual()
     {
-        Debug.Log("El enemigo ha muerto");
-        // Aqu� falta pooling de enemigos probablemente
+        
+            barraDeVida.ActualizarVida(vidaActual, vidaMaxima);
+        
     }
-
-    void Update()
-    {
-        if (barraDeVidaUI != null)
-        {
-            barraDeVidaUI.ActualizarVida(vidaActual,vidaMaxima);
-        }
-    }
-
 }

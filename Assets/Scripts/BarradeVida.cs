@@ -1,37 +1,46 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine.UI;
 using TMPro;
 
-public class BarraDeVida : MonoBehaviour
+public class BarraVida3D : MonoBehaviour
 {
- 
-    public Image barraDeVida;
+    public Transform relleno;
+    public TextMeshPro textoVida;
 
-    public TextMeshProUGUI textoVida;
+    private Vector3 escalaInicial;
+
+    void Awake()
+    {
+        
+            escalaInicial = relleno.localScale;
+      
+    }
 
     public void ActualizarVida(float vidaActual, float vidaMaxima)
     {
-        float aux = vidaActual;
-        if (vidaMaxima > 0 && barraDeVida != null)
-        {
-            if(vidaActual>=0 && vidaActual<=vidaMaxima){
-                barraDeVida.fillAmount = vidaActual / vidaMaxima;
-            }
-            if(vidaActual<0){
-                aux=0;
-            }
-            if(vidaActual>vidaMaxima){
-                aux=vidaMaxima;
-            }
-        }
-        
+        float porcentaje;
 
-        if (textoVida != null)
+        if (vidaMaxima > 0f)
         {
-            textoVida.text = aux.ToString("F0");
+            porcentaje = vidaActual / vidaMaxima;
+            porcentaje = Mathf.Clamp01(porcentaje);
         }
-    
+        else
+        {
+            porcentaje = 0f;
+        }
+
+       
+            Vector3 escala = escalaInicial;
+            escala.x = escalaInicial.x * porcentaje;
+            relleno.localScale = escala;
+
+            Vector3 posicion = relleno.localPosition;
+            posicion.x = -escalaInicial.x * (1f - porcentaje) / 2f;
+            relleno.localPosition = posicion;
+  
+
+       
+            textoVida.text = Mathf.RoundToInt(Mathf.Clamp(vidaActual, 0f, vidaMaxima)).ToString();
+      
     }
 }

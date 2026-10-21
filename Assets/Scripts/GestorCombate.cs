@@ -17,10 +17,13 @@ public class GestorCombate : MonoBehaviour
         Instance = this;
     }
     void Start()
-    {
-        jugador.vidaActual=jugador.vidaMaxima;
-        enemigo.vidaActual=enemigo.vidaMaxima;
-    }
+{
+    jugador.vidaActual = jugador.vidaMaxima;
+    enemigo.vidaActual = enemigo.vidaMaxima;
+
+    jugador.ActualizarVisual();
+    enemigo.ActualizarVisual();
+}
     /*void Update()
     {
         if (jugador.vidaActual==0 || enemigo.vidaActual==0)
