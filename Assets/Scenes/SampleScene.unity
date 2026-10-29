@@ -422,6 +422,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorCartas
   "cartaDa\xF1o": {fileID: 1439007473771884071, guid: f2bdbb5bb1056024d873a51963e332ef, type: 3}
   cartaCura: {fileID: 1439007473771884071, guid: cdd54f508c6684f4084652ee59902fc0, type: 3}
+  cartaDefensa: {fileID: 1439007473771884071, guid: b116ddc60c4914241a814a0230cff5a6, type: 3}
+  cartaEstados: {fileID: 1439007473771884071, guid: ab6cb4d3b3c55a64da28857a47fccab8, type: 3}
 --- !u!114 &330585549
 MonoBehaviour:
   m_ObjectHideFlags: 0

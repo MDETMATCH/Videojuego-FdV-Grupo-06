@@ -9,6 +9,8 @@ public class GestorCartas : MonoBehaviour
     
     public GameObject cartaDaño;
     public GameObject cartaCura;
+    public GameObject cartaDefensa;
+    public GameObject cartaEstados;
     public static List<Carta> baraja;
     public static bool InicioRonda=true;
 
