@@ -120,10 +120,10 @@ public class GestorCartas : MonoBehaviour
             {
                 if (posManoIzq!=-1)
                 {
-                    float poderDano = baraja[posManoIzq].poder;
-                    float poderCura = baraja[posManoDer].poder;
+                    Carta cartaIzq = baraja[posManoIzq];
+                    Carta cartaDer = baraja[posManoDer];
 
-                    GestorCombate.Instance.EjecutarTurnoJugador(poderDano, poderCura);
+                    GestorCombate.Instance.EjecutarTurnoJugador(cartaIzq,cartaDer);
                     
                     baraja[posManoDer].enMano=false;
                     baraja[posManoIzq].enMano=false;
