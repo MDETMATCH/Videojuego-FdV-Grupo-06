@@ -3,9 +3,8 @@ using UnityEngine.SceneManagement;
 public class GestorCombate : MonoBehaviour
 {
     public static GestorCombate Instance;
-
-    private int danoCarta =0;
     
+    private float danoCarta=0;
     public bool esTurnoJugador = true;
     public bool combateTerminado = false;
 
@@ -36,29 +35,33 @@ public class GestorCombate : MonoBehaviour
         }
     }*/
 
-    public void EjecutarTurnoJugador(Carta cartaIzq,Carta cartaDer)
+    public void EjecutarTurnoJugador(Carta cartaIzq, Carta cartaDer)
     {
         if (!esTurnoJugador || combateTerminado)
         {
             return;
         }
         esTurnoJugador = false;
-        //carta de daño hay que cambiarla a mano derecha
-        if(cartaIzq.tipo == "Daño"){
-            danoCarta = Random.Range(15,21);
-            enemigo.RecibirDano(danoCarta);
-        }
-        else if (cartaIzq.tipo == "Defensa")
+
+        if (cartaIzq.tipo.Equals("Defensa"))
         {
             jugador.Defender(cartaIzq.poder);
-        }
-        else if (cartaIzq.tipo == "Estado")
+            Debug.Log("El jugador se protege");
+        }else if (cartaIzq.tipo=="Estado")
         {
-            //Aplicar estado
+            // Rellenar con efecto
         }
-        if(cartaDer.tipo == "Cura")
+        if (cartaDer.tipo.Equals("Daño"))
+        {
+            
+            danoCarta = Random.Range(15,21);
+            enemigo.RecibirDano(danoCarta);
+            Debug.Log("El jugador realiza "+ danoCarta +" al enemigo");
+
+        }else if (cartaDer.tipo.Equals("Cura"))
         {
             jugador.Curar(cartaDer.poder);
+            Debug.Log("El jugador se cura");
         }
         
 
@@ -90,7 +93,6 @@ public class GestorCombate : MonoBehaviour
         {
             enemigo.Curar(10);
         }
-        
 
         if (jugador.vidaActual <= 0)
         {
@@ -103,7 +105,7 @@ public class GestorCombate : MonoBehaviour
         else
         {
             finTurno();
-            jugador.quitarDefensa();
+            //jugador.quitarDefensa();
             esTurnoJugador = true;
             GestorCartas.InicioRonda = true;
         }

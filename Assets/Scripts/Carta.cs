@@ -17,6 +17,7 @@ public class Carta : MonoBehaviour
     public bool esDiestro;
     private Rigidbody _rigid;
 
+    public bool Usada;
     private GestorCombate gestor;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
@@ -57,17 +58,20 @@ public class Carta : MonoBehaviour
                 {
                     SeleccionarCarta();
                     cartaSel=true;
+                    Debug.Log("Selecciono una carta por otra");
                 }
                 else
                 {
                     SeleccionarCarta();
-                    cartaSel=true;  
+                    cartaSel=true; 
+                    Debug.Log("Selecciono una carta"); 
                 }
-                
+            
             }else
             {
                 NoSeleccionarCarta();
                 cartaSel=false;
+                Debug.Log("Deselecciono una carta"); 
             }
         }
     }

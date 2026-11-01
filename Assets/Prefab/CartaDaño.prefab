@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 2304013119981600055}
   - component: {fileID: 6925444413353281005}
   m_Layer: 0
-  m_Name: Carta_0 2
+  m_Name: "CartaDa\xF1o"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -266,11 +266,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carta
   enMano: 0
-  tipo: Defensa
+  tipo: "Da\xF1o"
   mano: D
   cartaSel: 0
   poder: 10
-  esDiestro: 0
+  esDiestro: 1
+  Usada: 0
 --- !u!1 &2144844231074651209
 GameObject:
   m_ObjectHideFlags: 0
@@ -336,7 +337,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Aplica 5-10 de defensa
+  m_text: "Haz 15-20 da\xF1o al enemigo"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -716,7 +717,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Defensa
+  m_text: "Da\xF1o"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -782,7 +783,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 90.419304, y: 33.342163, z: 78.800705, w: 6.109476}
+  m_margin: {x: 90.419304, y: 33.342163, z: 80.65096, w: 6.109476}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

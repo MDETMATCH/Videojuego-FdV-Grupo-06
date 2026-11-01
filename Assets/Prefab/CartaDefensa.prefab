@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 2304013119981600055}
   - component: {fileID: 6925444413353281005}
   m_Layer: 0
-  m_Name: Carta_0 1
+  m_Name: CartaDefensa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -266,12 +266,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carta
   enMano: 0
-  tipo: Cura
+  tipo: Defensa
   mano: I
   cartaSel: 0
   poder: 10
-  esDiestro: 1
---- !u!1 &2412295369894372888
+  esDiestro: 0
+  Usada: 0
+--- !u!1 &2144844231074651209
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -279,9 +280,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4245066194058006042}
-  - component: {fileID: 2368006321357800534}
-  - component: {fileID: 936619100828937607}
+  - component: {fileID: 6505367484917979897}
+  - component: {fileID: 771206006218336397}
+  - component: {fileID: 3909399645675425824}
   m_Layer: 0
   m_Name: Descripcion
   m_TagString: Untagged
@@ -289,13 +290,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &4245066194058006042
+--- !u!224 &6505367484917979897
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2412295369894372888}
+  m_GameObject: {fileID: 2144844231074651209}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -305,24 +306,24 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 37.3, y: 7.9}
+  m_AnchoredPosition: {x: 35.5, y: 11.7}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &2368006321357800534
+--- !u!222 &771206006218336397
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2412295369894372888}
+  m_GameObject: {fileID: 2144844231074651209}
   m_CullTransparentMesh: 1
---- !u!114 &936619100828937607
+--- !u!114 &3909399645675425824
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2412295369894372888}
+  m_GameObject: {fileID: 2144844231074651209}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -336,7 +337,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "C\xFArate 10 puntos de vida"
+  m_text: Aplica 5-10 de defensa
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -402,7 +403,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 42.538193, y: 29.186354, z: 118.6588, w: 0}
+  m_margin: {x: 44.809647, y: 32.062675, z: 114.28303, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -578,8 +579,8 @@ RectTransform:
   m_Children:
   - {fileID: 9115207211189921634}
   - {fileID: 8685409160626378321}
-  - {fileID: 4130730464065158460}
-  - {fileID: 4245066194058006042}
+  - {fileID: 6505367484917979897}
+  - {fileID: 7274032275764502197}
   m_Father: {fileID: 1304983432752164391}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -651,7 +652,7 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!1 &5916292363299659640
+--- !u!1 &7503067354721584328
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -659,9 +660,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4130730464065158460}
-  - component: {fileID: 3514850092559152694}
-  - component: {fileID: 5091054894998130561}
+  - component: {fileID: 7274032275764502197}
+  - component: {fileID: 6044149323477146553}
+  - component: {fileID: 2569655485897960506}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -669,13 +670,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &4130730464065158460
+--- !u!224 &7274032275764502197
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5916292363299659640}
+  m_GameObject: {fileID: 7503067354721584328}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -685,24 +686,24 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.3, y: 14.2}
-  m_SizeDelta: {x: 40.37, y: 12.541}
+  m_AnchoredPosition: {x: -9.6, y: 28.1}
+  m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &3514850092559152694
+--- !u!222 &6044149323477146553
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5916292363299659640}
+  m_GameObject: {fileID: 7503067354721584328}
   m_CullTransparentMesh: 1
---- !u!114 &5091054894998130561
+--- !u!114 &2569655485897960506
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5916292363299659640}
+  m_GameObject: {fileID: 7503067354721584328}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -716,7 +717,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cura
+  m_text: Defensa
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -725,8 +726,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278782217
-  m_fontColor: {r: 0.03396219, g: 0.03396219, b: 0.03396219, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -782,7 +783,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 90.419304, y: 33.342163, z: 78.800705, w: 6.109476}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

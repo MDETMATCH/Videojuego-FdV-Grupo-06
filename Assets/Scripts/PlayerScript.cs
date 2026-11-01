@@ -1,11 +1,11 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerScript : MonoBehaviour
 {
     public float vidaMaxima = 100f;
     public float vidaActual;
-    public float defensaActual = 0f;
+
+    public float defensaActual= 0f;
     private float danoRecibido;
 
     public BarraVida3D barraDeVida;
@@ -16,31 +16,26 @@ public class PlayerScript : MonoBehaviour
         vidaActual = vidaMaxima;
         ActualizarVisual();
     }
-    
 
     public void RecibirDano(float cantidad)
     {
-       danoRecibido = cantidad; // Por defecto el daño es el que entra
+        danoRecibido = cantidad;
 
         if (defensaActual > 0)
         {
             if (defensaActual >= cantidad)
             {
-                
                 defensaActual -= cantidad;
-                danoRecibido = 0;
-                
+                danoRecibido=0;
             }
             else
             {
-                
                 danoRecibido = cantidad - defensaActual;
-                defensaActual = 0;
+                defensaActual=0;
             }
             float danoCubierto = cantidad - danoRecibido;
             Debug.Log("Has cubierto " + danoCubierto + "gracias a tu defensa");
-            
-           
+
             defensa.ActualizarDefensa(defensaActual);
         }
         vidaActual = Mathf.Clamp(
@@ -65,17 +60,18 @@ public class PlayerScript : MonoBehaviour
 
         ActualizarVisual();
     }
+
     public void Defender(float cantidad)
     {
         defensaActual = cantidad;
         defensa.ActualizarDefensa(cantidad);
     }
-    public void quitarDefensa()
+
+    /*public void quitarDefensa()
     {
         defensaActual=0;
         defensa.ActualizarDefensa(0);
-    }
-
+    }*/
 
     public void ActualizarVisual()
     {
