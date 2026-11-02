@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class PlayerScript : MonoBehaviour
 {
     public float vidaMaxima = 100f;
@@ -14,6 +15,7 @@ public class PlayerScript : MonoBehaviour
     void Start()
     {
         vidaActual = vidaMaxima;
+        //Defender(15); //Puedes iniciar con esta defensa si quieres comprobar que funciona bien
         ActualizarVisual();
     }
 
@@ -36,8 +38,9 @@ public class PlayerScript : MonoBehaviour
             float danoCubierto = cantidad - danoRecibido;
             Debug.Log("Has cubierto " + danoCubierto + "gracias a tu defensa");
 
-            defensa.ActualizarDefensa(defensaActual);
+            
         }
+        defensa.ActualizarDefensa(defensaActual);
         vidaActual = Mathf.Clamp(
             vidaActual - danoRecibido, 0f, vidaMaxima
         );
@@ -63,8 +66,8 @@ public class PlayerScript : MonoBehaviour
 
     public void Defender(float cantidad)
     {
-        defensaActual = cantidad;
-        defensa.ActualizarDefensa(cantidad);
+        defensaActual += cantidad;
+        defensa.ActualizarDefensa(defensaActual);
     }
 
     /*public void quitarDefensa()
@@ -79,4 +82,5 @@ public class PlayerScript : MonoBehaviour
             barraDeVida.ActualizarVida(vidaActual, vidaMaxima);
         
     }
+    
 }
