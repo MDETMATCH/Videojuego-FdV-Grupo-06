@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class PlayerScript : MonoBehaviour
 {
     public float vidaMaxima = 100f;
@@ -38,7 +37,6 @@ public class PlayerScript : MonoBehaviour
             float danoCubierto = cantidad - danoRecibido;
             Debug.Log("Has cubierto " + danoCubierto + "gracias a tu defensa");
 
-            
         }
         defensa.ActualizarDefensa(defensaActual);
         vidaActual = Mathf.Clamp(
@@ -82,5 +80,4 @@ public class PlayerScript : MonoBehaviour
             barraDeVida.ActualizarVida(vidaActual, vidaMaxima);
         
     }
-    
 }

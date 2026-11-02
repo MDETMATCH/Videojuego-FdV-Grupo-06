@@ -4,7 +4,7 @@ using UnityEngine;
 public class BarajaVisual : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public TextMeshProUGUI textoUso;
+    public TextMeshPro textoUso;
     void Start()
     {
         
@@ -18,6 +18,6 @@ public class BarajaVisual : MonoBehaviour
 
     public void ActualizarNumBaraja(int numero)
     {
-        textoUso.text=numero + "/20"; 
+        textoUso.text=numero.ToString() + "/20"; 
     }
 }

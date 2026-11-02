@@ -5,11 +5,9 @@ public class Defensa : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public TextMeshProUGUI textoDef;
-
     void Start()
     {
-        //textoDef.text="0";
-        
+        gameObject.SetActive(false);
     }
 
     // Update is called once per frame

@@ -18,7 +18,7 @@ public class GestorCartas : MonoBehaviour
     y luego se van añadiendo las necesarias*/
     public GameObject cartaEstado;
 
-    public GameObject BarajaVista;
+    public BarajaVisual BarajaVista;
     public static int tamBarajaMax=20;
 
     //Vamos a meter un contador de cartas usadas en cada tipo de mano
@@ -99,7 +99,7 @@ public class GestorCartas : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        BarajaVista.GetComponent<BarajaVisual>().ActualizarNumBaraja(numEnBaraja);
+        BarajaVista.ActualizarNumBaraja(numEnBaraja);
         if (InicioRonda && cantidad==0)
         {
             if (posManoDer==-1)
@@ -199,7 +199,6 @@ public class GestorCartas : MonoBehaviour
                 numEnBaraja--;
             }
         }
-        BarajaVista.GetComponent<BarajaVisual>().ActualizarNumBaraja(numEnBaraja);
         GestorCombate.Instance.accion = Random.Range(0, 10);
         if (GestorCombate.Instance.accion < 7)
         {
