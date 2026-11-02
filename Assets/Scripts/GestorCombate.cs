@@ -1,3 +1,4 @@
+using System.Threading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 public class GestorCombate : MonoBehaviour
@@ -8,6 +9,7 @@ public class GestorCombate : MonoBehaviour
     public bool esTurnoJugador = true;
     public bool combateTerminado = false;
 
+    
     public PlayerScript jugador;
     public EnemyScript enemigo;
 
@@ -34,23 +36,38 @@ public class GestorCombate : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }*/
+    
 
-    public void EjecutarTurnoJugador(Carta cartaIzq, Carta cartaDer)
+    public void EjecutarTurnoIzquierda(Carta cartaIzq)
     {
-        if (!esTurnoJugador || combateTerminado)
-        {
-            return;
-        }
-        esTurnoJugador = false;
-
         if (cartaIzq.tipo.Equals("Defensa"))
         {
             jugador.Defender(cartaIzq.poder);
             Debug.Log("El jugador se protege");
-        }else if (cartaIzq.tipo=="Estado")
-        {
-            // Rellenar con efecto
         }
+        else if (cartaIzq.tipo == "Estado")
+        {
+            enemigo.RecibirDano(cartaIzq.poder);
+            enemigo.estado = true;
+            enemigo.imagenEstado.SetActive(true);
+            Debug.Log("El jugador realiza estado");
+        }
+        if (enemigo.vidaActual <= 0)
+        {
+            Debug.Log("El enemigo ha muerto");
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
+            combateTerminado = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+        else
+        {
+            finTurno();
+        }
+    }
+
+    public void EjecutarTurnoDerecha(Carta cartaDer)
+    {
         if (cartaDer.tipo.Equals("Daño"))
         {
             
@@ -76,15 +93,33 @@ public class GestorCombate : MonoBehaviour
         else
         {
             finTurno();
-            TurnoDelEnemigo();
+            GestorCartas.InicioRonda = true;
+
         }
     }
+    
+    public void EjecutarTurnoJugador(Carta cartaIzq, Carta cartaDer)
+    {   
+        enemigo.efectoEstado();
+        if (!esTurnoJugador || combateTerminado)
+        {
+            return;
+        }
+        
+        EjecutarTurnoIzquierda(cartaIzq);
+        if (combateTerminado) return;
+        EjecutarTurnoEnemigo();
+        if (combateTerminado) return;
+        EjecutarTurnoDerecha(cartaDer);
+        if (combateTerminado) return;
+        esTurnoJugador = true;
+    }
 
-    void TurnoDelEnemigo()
+    void EjecutarTurnoEnemigo()
     {
 
-        int accion = Random.Range(0, 2);
-        if (accion == 0)
+        int accion = Random.Range(0, 10);
+        if (accion < 7)
         {
             float danoAleatorio = Random.Range(15, 21);
             jugador.RecibirDano(danoAleatorio);
@@ -107,7 +142,6 @@ public class GestorCombate : MonoBehaviour
             finTurno();
             //jugador.quitarDefensa();
             esTurnoJugador = true;
-            GestorCartas.InicioRonda = true;
         }
     }
 

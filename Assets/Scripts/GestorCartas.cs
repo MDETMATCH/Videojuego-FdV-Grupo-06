@@ -33,7 +33,8 @@ public class GestorCartas : MonoBehaviour
     public static Carta[] juego;
 
     public static bool InicioRonda=true;
-
+    public static bool turnoIniciado = false;
+    
     public static int posManoIzq=-1;
     public static int posManoDer=-1;
 
@@ -139,14 +140,14 @@ public class GestorCartas : MonoBehaviour
         while (!seleccionada && i<8 )
         {
             seleccionada=juego[i].cartaSel;
-            i++;
+            i++; //Buscas la posición de la carta seleccionada
         }
         if (seleccionada)
         {
             seleccionada=false;
             if (manoDer)
             {
-                if (juego[i-1].esDiestro)
+                if (juego[i-1].esDiestro) //Si es de la mano derecha
                 {
                     juego[i-1].transform.position=new Vector3(12,1,juego[i-1].transform.position.z);
                     juego[i-1].enMano=true;
@@ -168,31 +169,7 @@ public class GestorCartas : MonoBehaviour
                 }
             }
 
-            if (posManoDer!=-1)
-            {
-                if (posManoIzq!=-1)
-                {
-                    Carta cartaIzq = juego[posManoIzq];
-                    Carta cartaDer = juego[posManoDer];
-
-                    GestorCombate.Instance.EjecutarTurnoJugador(cartaIzq, cartaDer);
-                    
-                    juego[posManoDer].Usada=true;
-                    juego[posManoIzq].Usada=true;
-                    juego[posManoDer].enMano=false;
-                    juego[posManoIzq].enMano=false;
-                    juego[posManoDer].gameObject.SetActive(false);
-                    juego[posManoIzq].gameObject.SetActive(false);
-                    cantidad=cantidad-2;
-                    if((cartasUseManoIzq)<6 && (cartasUseManoDer)<6){
-                        RellenarHuecos(posManoIzq,posManoDer);
-                    }
-                    InicioRonda=true;
-                    Debug.Log("Faltan:" + cantidad + "Cartas");
-                    posManoDer=-1;
-                    posManoIzq=-1;
-                }               
-            }
+            
         }
         
         return seleccionada;
@@ -283,6 +260,38 @@ public class GestorCartas : MonoBehaviour
             baraja[i].Usada=false;
         }
     }
-    
+
+    public void IniciarTurno()
+    {
+        turnoIniciado=true;
+        if (posManoDer!=-1 && posManoIzq != -1)
+        {
+            Carta cartaIzq = juego[posManoIzq];
+            Carta cartaDer = juego[posManoDer];
+                
+            GestorCombate.Instance.EjecutarTurnoJugador(cartaIzq, cartaDer);
+
+            if (GestorCombate.Instance.combateTerminado)
+            {
+                return;
+            }
+            
+            turnoIniciado = false;
+            cartaDer.Usada=true;
+            cartaIzq.Usada=true;
+            cartaDer.enMano=false;
+            cartaIzq.enMano=false;
+            cartaDer.gameObject.SetActive(false);
+            cartaIzq.gameObject.SetActive(false);
+            cantidad-=2;
+            if((cartasUseManoIzq)<6 && (cartasUseManoDer)<6){
+                RellenarHuecos(posManoIzq,posManoDer);
+            }
+            posManoDer=-1;
+            posManoIzq=-1;
+            InicioRonda=true;
+            Debug.Log("Faltan:" + cantidad + "Cartas");
+        }
+    }
     
 }

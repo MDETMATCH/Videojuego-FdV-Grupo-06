@@ -269,7 +269,7 @@ MonoBehaviour:
   tipo: Estado
   mano: I
   cartaSel: 0
-  poder: 10
+  poder: 5
   esDiestro: 0
   Usada: 0
 --- !u!1 &2144844231074651209

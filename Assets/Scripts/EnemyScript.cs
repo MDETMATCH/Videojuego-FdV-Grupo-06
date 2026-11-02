@@ -4,15 +4,27 @@ public class EnemyScript : MonoBehaviour
 {
     public float vidaMaxima = 80f;
     public float vidaActual;
-
+    public bool estado = false;
+    public GameObject imagenEstado;
     public BarraVida3D barraDeVida;
 
     void Start()
     {
         vidaActual = vidaMaxima;
+        imagenEstado = GameObject.FindGameObjectWithTag("Estado");
+        imagenEstado.SetActive(false);
         ActualizarVisual();
     }
+    public void efectoEstado(){
+        if(estado){
+            vidaActual = Mathf.Clamp(vidaActual - 5, 0f, vidaMaxima);
+            estado = false;
 
+            imagenEstado.SetActive(false);
+            Debug.Log("Has hecho 5 puntos de daño al enemigo");
+            ActualizarVisual();
+        }
+    }
     public void RecibirDano(float cantidad)
     {
         vidaActual = Mathf.Clamp(vidaActual - cantidad, 0f, vidaMaxima);
