@@ -8,6 +8,8 @@ TagManager:
   - MANO
   - Carta
   - Estado
+  - Ataque
+  - Cura
   layers:
   - Default
   - TransparentFX

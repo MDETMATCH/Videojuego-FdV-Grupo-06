@@ -6,12 +6,15 @@ public class EnemyScript : MonoBehaviour
     public float vidaActual;
     public bool estado = false;
     public GameObject imagenEstado;
+    public GameObject ataqueEnemigo;
+    public GameObject curaEnemigo;
     public BarraVida3D barraDeVida;
 
     void Start()
     {
         vidaActual = vidaMaxima;
-        imagenEstado = GameObject.FindGameObjectWithTag("Estado");
+        ataqueEnemigo.SetActive(false);
+        curaEnemigo.SetActive(false);
         imagenEstado.SetActive(false);
         ActualizarVisual();
     }

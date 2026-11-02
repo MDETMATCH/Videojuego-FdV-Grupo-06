@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class GestorCombate : MonoBehaviour
 {
     public static GestorCombate Instance;
-    
+    public int accion;
     private float danoCarta=0;
     public bool esTurnoJugador = true;
     public bool combateTerminado = false;
@@ -105,28 +105,31 @@ public class GestorCombate : MonoBehaviour
         {
             return;
         }
-        
+
         EjecutarTurnoIzquierda(cartaIzq);
         if (combateTerminado) return;
-        EjecutarTurnoEnemigo();
+        EjecutarTurnoEnemigo(accion);
         if (combateTerminado) return;
         EjecutarTurnoDerecha(cartaDer);
         if (combateTerminado) return;
         esTurnoJugador = true;
+        
     }
 
-    void EjecutarTurnoEnemigo()
+    void EjecutarTurnoEnemigo(int accion)
     {
 
-        int accion = Random.Range(0, 10);
         if (accion < 7)
         {
             float danoAleatorio = Random.Range(15, 21);
+            enemigo.ataqueEnemigo.SetActive(false);
             jugador.RecibirDano(danoAleatorio);
+            
         }
         else
         {
             enemigo.Curar(10);
+            enemigo.curaEnemigo.SetActive(false);
         }
 
         if (jugador.vidaActual <= 0)
@@ -149,4 +152,6 @@ public class GestorCombate : MonoBehaviour
     {
         Debug.Log("Vida jugador: " + jugador.vidaActual + "\nVida enemigo: " + enemigo.vidaActual);
     }
+
+
 }
