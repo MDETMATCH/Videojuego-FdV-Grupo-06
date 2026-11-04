@@ -1,0 +1,821 @@
+using TMPro;
+using UnityEngine;
+
+public class BarajaVisual : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public TextMeshPro textoUso;
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void ActualizarNumBaraja(int numero)
+    {
+        textoUso.text=numero.ToString() + "/20"; 
+    }
+}
+using UnityEngine;
+using TMPro;
+
+public class BarraVida3D : MonoBehaviour
+{
+    public Transform relleno;
+    public TextMeshPro textoVida;
+
+    private Vector3 escalaInicial;
+
+    void Awake()
+    {
+        
+            escalaInicial = relleno.localScale;
+      
+    }
+
+    public void ActualizarVida(float vidaActual, float vidaMaxima)
+    {
+        float porcentaje;
+
+        if (vidaMaxima > 0f)
+        {
+            porcentaje = vidaActual / vidaMaxima;
+            porcentaje = Mathf.Clamp01(porcentaje);
+        }
+        else
+        {
+            porcentaje = 0f;
+        }
+
+       
+            Vector3 escala = escalaInicial;
+            escala.x = escalaInicial.x * porcentaje;
+            relleno.localScale = escala;
+
+            Vector3 posicion = relleno.localPosition;
+            posicion.x = -escalaInicial.x * (1f - porcentaje) / 2f;
+            relleno.localPosition = posicion;
+  
+
+       
+            textoVida.text = Mathf.RoundToInt(Mathf.Clamp(vidaActual, 0f, vidaMaxima)).ToString();
+      
+    }
+}using System;
+using UnityEngine;
+using System.Collections.Generic;
+using Object = System.Object;
+
+public class Carta : MonoBehaviour
+{
+    //Cuando tenga hecho tambien la ranura, vamos a crear un gameObject de la ranura
+    // gameObject ranuraPrefab;
+    private float desSelecCarta=1f;
+
+    public bool enMano=false;
+    public string tipo;
+    public string mano;
+    public bool cartaSel=false;
+    public float poder;
+    public bool esDiestro;
+    private Rigidbody _rigid;
+
+    public bool Usada;
+    private GestorCombate gestor;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    void Start()
+    {
+        _rigid=GetComponent<Rigidbody>();
+    }
+
+    /*void OnMouseEnter()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (!cartaSel)
+            {
+                SeleccionarCarta();
+                cartaSel=true;
+            }
+            else
+            {
+                NoSeleccionarCarta();
+                cartaSel=false;
+            }
+        }
+    }
+    */
+    // Update is called once per frame
+    void OnMouseDown()
+    {
+        if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
+        {
+            return;   
+        }
+        
+        if(!enMano){
+            if (!cartaSel)
+            {
+                if (GestorCartas.EstaSeleccionada())
+                {
+                    SeleccionarCarta();
+                    cartaSel=true;
+                    Debug.Log("Selecciono una carta por otra");
+                }
+                else
+                {
+                    SeleccionarCarta();
+                    cartaSel=true; 
+                    Debug.Log("Selecciono una carta"); 
+                }
+            
+            }else
+            {
+                NoSeleccionarCarta();
+                cartaSel=false;
+                Debug.Log("Deselecciono una carta"); 
+            }
+        }
+    }
+    void Update()
+    {
+
+        
+
+    }
+    private void SeleccionarCarta()
+    {
+        transform.position=new Vector3(transform.position.x,transform.position.y + desSelecCarta,transform.position.z);    
+    }
+    public void NoSeleccionarCarta()
+    {
+        transform.position=new Vector3(transform.position.x, transform.position.y- desSelecCarta,transform.position.z);
+    }
+    
+}
+using TMPro;
+using UnityEngine;
+
+public class Defensa : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public TextMeshProUGUI textoDef;
+    void Start()
+    {
+        gameObject.SetActive(false);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+    public void ActualizarDefensa(float numDef)
+    {
+        textoDef.text = numDef.ToString();
+        gameObject.SetActive(numDef>0);
+    }
+}
+using UnityEngine;
+
+public class EnemyScript : MonoBehaviour
+{
+    public float vidaMaxima = 80f;
+    public float vidaActual;
+    public bool estado = false;
+    public GameObject imagenEstado;
+    public GameObject ataqueEnemigo;
+    public GameObject curaEnemigo;
+    public BarraVida3D barraDeVida;
+
+    void Start()
+    {
+        vidaActual = vidaMaxima;
+        ataqueEnemigo.SetActive(false);
+        curaEnemigo.SetActive(false);
+        imagenEstado.SetActive(false);
+        ActualizarVisual();
+    }
+    public void efectoEstado(){
+        if(estado){
+            vidaActual = Mathf.Clamp(vidaActual - 5, 0f, vidaMaxima);
+            estado = false;
+
+            imagenEstado.SetActive(false);
+            Debug.Log("Has hecho 5 puntos de daño al enemigo");
+            ActualizarVisual();
+        }
+    }
+    public void RecibirDano(float cantidad)
+    {
+        vidaActual = Mathf.Clamp(vidaActual - cantidad, 0f, vidaMaxima);
+
+        Debug.Log("Has hecho " + cantidad + " puntos de daño al enemigo");
+
+        ActualizarVisual();
+
+        if (vidaActual <= 0f)
+        {
+            // Morir();
+        }
+    }
+
+    public void Curar(float cantidad)
+    {
+        vidaActual = Mathf.Clamp(
+            vidaActual + cantidad, 0f, vidaMaxima
+        );
+
+        Debug.Log("El enemigo se ha curado " + cantidad + " puntos de salud");
+
+        ActualizarVisual();
+    }
+
+    public void ActualizarVisual()
+    {
+        
+            barraDeVida.ActualizarVida(vidaActual, vidaMaxima);
+        
+    }
+}using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+
+public class GestorCartas : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    public GameObject cartaDaño;
+    public GameObject cartaCura;
+
+    public GameObject cartaDefensa;
+
+    /*De momento, las cartas de estado no las tenemos
+    definidas del todo, entonces se pone una carta general
+    y luego se van añadiendo las necesarias*/
+    public GameObject cartaEstado;
+
+    public BarajaVisual BarajaVista;
+    public static int tamBarajaMax=20;
+
+    //Vamos a meter un contador de cartas usadas en cada tipo de mano
+    public static int cartasUseManoIzq;
+    public static int cartasUseManoDer;
+    /*Tengo que crear una randomización de las cartas que sea 
+    efectiva para que pueda generar una sensación de aleatoriedad.
+    Ademas de poder crear una baraja de descartes*/
+    public static List<Carta> baraja;
+
+    //Creo un Array de cartas en el que vamos a ir colocando las cartas que entran en juego
+    public static Carta[] juego;
+
+    public static bool InicioRonda=true;
+    public static bool turnoIniciado = false;
+    
+    public static int posManoIzq=-1;
+    public static int posManoDer=-1;
+
+    private static int numEnBaraja;
+
+    //public GameObject CartaPrefab;
+    private static int cantidad;
+    void Start()
+    {
+        numEnBaraja=tamBarajaMax;
+        cartasUseManoIzq=0;
+        cartasUseManoDer=0;
+        cantidad=tamBarajaMax;
+        baraja=new List<Carta>();
+        juego=new Carta[8];
+        for(int i=0; i<5; i++)
+        {
+            GameObject Defensa=Instantiate(cartaDefensa);
+            Carta def=Defensa.GetComponent<Carta>();
+            def.gameObject.SetActive(false);
+            //c1.tipo="Daño";
+            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
+            //g1.GetComponent<Text>().text=c1.tipo;
+            baraja.Add(def);
+        }
+
+        for (int i=0; i<5; i++)
+        {
+            GameObject Estado=Instantiate(cartaEstado);
+            Carta es=Estado.GetComponent<Carta>();
+            es.gameObject.SetActive(false);
+            //c1.tipo="Daño";
+            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
+            //g1.GetComponent<Text>().text=c1.tipo;
+            baraja.Add(es);
+        }
+        for(int i = 0; i < 5; i++)
+        {
+            GameObject Daño=Instantiate(cartaDaño);
+            Carta c1=Daño.GetComponent<Carta>();
+            c1.gameObject.SetActive(false);
+            //c1.tipo="Daño";
+            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
+            //g1.GetComponent<Text>().text=c1.tipo;
+            baraja.Add(c1);
+        }  
+        for(int i=0; i<5 ; i++)
+        {
+            GameObject Cura=Instantiate(cartaCura);
+            Carta c1=Cura.GetComponent<Carta>();
+            c1.gameObject.SetActive(false);
+            //c1.tipo="Cura";
+            //GameObject g1=Game
+            //Object.FindGameObjectWithTag("TIPO");
+            //g1.GetComponent<Text>().text=c1.tipo;
+            baraja.Add(c1);
+        }
+        MostrarPantalla();
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        BarajaVista.ActualizarNumBaraja(numEnBaraja);
+        if (InicioRonda && cantidad==0)
+        {
+            if (posManoDer==-1)
+            {
+                if (posManoIzq==-1)
+                {
+                    cantidad=tamBarajaMax;
+                    numEnBaraja=tamBarajaMax;
+                    cartasUseManoDer=0;
+                    cartasUseManoIzq=0;
+                    MostrarPantalla();
+                }
+            }
+        }
+    }
+    public static bool EstaSeleccionada()
+    {
+        InicioRonda=false;
+        bool seleccionada=false;
+        int i=0;
+        while (!seleccionada && i<8)
+        {
+            seleccionada=juego[i].cartaSel;
+            i++;   
+        }
+        if (seleccionada)
+        {
+            juego[i-1].NoSeleccionarCarta();
+            juego[i-1].cartaSel=false;
+        }
+        return seleccionada;
+    }
+    public static bool EnviarMano(bool manoDer)
+    {
+        InicioRonda=false;
+        bool seleccionada=false;
+        int i=0;
+        while (!seleccionada && i<8 )
+        {
+            seleccionada=juego[i].cartaSel;
+            i++; //Buscas la posición de la carta seleccionada
+        }
+        if (seleccionada)
+        {
+            seleccionada=false;
+            if (manoDer)
+            {
+                if (juego[i-1].esDiestro) //Si es de la mano derecha
+                {
+                    juego[i-1].transform.position=new Vector3(12,1,juego[i-1].transform.position.z);
+                    juego[i-1].enMano=true;
+                    juego[i-1].cartaSel=false;
+                    seleccionada=true;
+                    posManoDer=i-1;
+                    Debug.Log("Se envia a la mano derecha");
+                }
+            }else
+            {
+                if (!juego[i-1].esDiestro)
+                {
+                    juego[i-1].transform.position=new Vector3(-12,1,juego[i-1].transform.position.z);
+                    juego[i-1].enMano=true;
+                    juego[i-1].cartaSel=false;
+                    seleccionada=true;
+                    posManoIzq=i-1; 
+                    Debug.Log("Se envia a la mano izquierda");
+                }
+            }
+
+            
+        }
+        
+        return seleccionada;
+    }
+
+
+    void MostrarPantalla()
+    {
+        QuitarUso();
+        for (int i=0;i<4;i++)
+        {
+            Carta nueva=SeleccionRandomCartaIzq();
+            if(nueva!=null){
+                nueva.gameObject.SetActive(true);
+                nueva.transform.position=new Vector3(-2*(4-i),-2,nueva.transform.position.z);
+                juego[i]=nueva;
+                numEnBaraja--;
+            }
+        }
+        for (int i=0;i<4;i++)
+        {
+            Carta nueva=SeleccionRandomCartaDer();
+            if(nueva!=null){
+                nueva.gameObject.SetActive(true);
+                nueva.transform.position=new Vector3(2*(4-i),-2,nueva.transform.position.z);
+                juego[i+4]=nueva;
+                numEnBaraja--;
+            }
+        }
+        GestorCombate.Instance.accion = Random.Range(0, 10);
+        if (GestorCombate.Instance.accion < 7)
+        {
+            GestorCombate.Instance.enemigo.ataqueEnemigo.SetActive(true);
+        }
+        else
+        {
+            GestorCombate.Instance.enemigo.curaEnemigo.SetActive(true);
+        }
+    }
+
+    static Carta SeleccionRandomCartaIzq()
+    {        
+        int pos=Random.Range(0,10);
+        while (baraja[pos].gameObject.activeInHierarchy || baraja[pos].Usada)
+        {
+            pos=Random.Range(0,10);
+        }
+        
+        return baraja[pos];
+    }
+    static Carta SeleccionRandomCartaDer()
+    {
+        
+        int pos=Random.Range(10,20);
+        while (baraja[pos].gameObject.activeInHierarchy || baraja[pos].Usada)
+        {
+            pos=Random.Range(10,20);
+        }
+        
+
+        return baraja[pos];
+    }
+    static void RellenarHuecos(int HuecoIzq, int HuecoDer)
+    {
+
+        //Rellenar Mano derecha
+        Carta der=SeleccionRandomCartaDer();
+        if (der!=null)
+        {
+            der.gameObject.SetActive(true);
+            der.transform.position=new Vector3(2*(4-(HuecoDer-4)),-2,der.transform.position.z);
+            juego[HuecoDer]=der;
+            numEnBaraja--;
+            cartasUseManoDer++;
+        }
+
+        //Rellenar Mano izquierda
+        Carta izq=SeleccionRandomCartaIzq();
+
+        if (izq!=null)
+        {
+            izq.gameObject.SetActive(true);
+            izq.transform.position=new Vector3(-2*(4-HuecoIzq),-2,izq.transform.position.z);
+            juego[HuecoIzq]=izq;
+            numEnBaraja--;
+            cartasUseManoIzq++;
+        }
+        GestorCombate.Instance.accion = Random.Range(0, 10);
+        if (GestorCombate.Instance.accion < 7)
+        {
+            GestorCombate.Instance.enemigo.ataqueEnemigo.SetActive(true);
+        }
+        else
+        {
+            GestorCombate.Instance.enemigo.curaEnemigo.SetActive(true);
+        }
+    }
+
+    void QuitarUso()
+    {
+        for (int i=0;i<20;i++)
+        {
+            baraja[i].Usada=false;
+        }
+    }
+
+    public void IniciarTurno()
+    {
+        turnoIniciado=true;
+        if (posManoDer!=-1 && posManoIzq != -1)
+        {
+            Carta cartaIzq = juego[posManoIzq];
+            Carta cartaDer = juego[posManoDer];
+                
+            GestorCombate.Instance.EjecutarTurnoJugador(cartaIzq, cartaDer);
+
+            if (GestorCombate.Instance.combateTerminado)
+            {
+                return;
+            }
+            
+            turnoIniciado = false;
+            cartaDer.Usada=true;
+            cartaIzq.Usada=true;
+            cartaDer.enMano=false;
+            cartaIzq.enMano=false;
+            cartaDer.gameObject.SetActive(false);
+            cartaIzq.gameObject.SetActive(false);
+            cantidad-=2;
+            if((cartasUseManoIzq)<6 && (cartasUseManoDer)<6){
+                RellenarHuecos(posManoIzq,posManoDer);
+            }
+            posManoDer=-1;
+            posManoIzq=-1;
+            InicioRonda=true;
+            Debug.Log("Faltan:" + cantidad + "Cartas");
+        }
+    }
+    
+}using System.Threading;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+public class GestorCombate : MonoBehaviour
+{
+    public static GestorCombate Instance;
+    public int accion;
+    private float danoCarta=0;
+    public bool esTurnoJugador = true;
+    public bool combateTerminado = false;
+
+    
+    public PlayerScript jugador;
+    public EnemyScript enemigo;
+
+
+
+    void Awake()
+    {
+        Instance = this;
+    }
+    void Start()
+{
+    jugador.vidaActual = jugador.vidaMaxima;
+    enemigo.vidaActual = enemigo.vidaMaxima;
+
+    jugador.ActualizarVisual();
+    enemigo.ActualizarVisual();
+}
+    /*void Update()
+    {
+        if (jugador.vidaActual==0 || enemigo.vidaActual==0)
+        {
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }*/
+    
+
+    public void EjecutarTurnoIzquierda(Carta cartaIzq)
+    {
+        if (cartaIzq.tipo.Equals("Defensa"))
+        {
+            jugador.Defender(cartaIzq.poder);
+            Debug.Log("El jugador se protege");
+        }
+        else if (cartaIzq.tipo == "Estado")
+        {
+            enemigo.RecibirDano(cartaIzq.poder);
+            enemigo.estado = true;
+            enemigo.imagenEstado.SetActive(true);
+            Debug.Log("El jugador realiza estado");
+        }
+        if (enemigo.vidaActual <= 0)
+        {
+            Debug.Log("El enemigo ha muerto");
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
+            combateTerminado = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+        else
+        {
+            finTurno();
+        }
+    }
+
+    public void EjecutarTurnoDerecha(Carta cartaDer)
+    {
+        if (cartaDer.tipo.Equals("Daño"))
+        {
+            
+            danoCarta = Random.Range(15,21);
+            enemigo.RecibirDano(danoCarta);
+            Debug.Log("El jugador realiza "+ danoCarta +" al enemigo");
+
+        }else if (cartaDer.tipo.Equals("Cura"))
+        {
+            jugador.Curar(cartaDer.poder);
+            Debug.Log("El jugador se cura");
+        }
+        
+
+        if (enemigo.vidaActual <= 0)
+        {
+            Debug.Log("El enemigo ha muerto");
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
+            combateTerminado = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+        else
+        {
+            finTurno();
+            GestorCartas.InicioRonda = true;
+
+        }
+    }
+    
+    public void EjecutarTurnoJugador(Carta cartaIzq, Carta cartaDer)
+    {   
+        enemigo.efectoEstado();
+        if (!esTurnoJugador || combateTerminado)
+        {
+            return;
+        }
+
+        EjecutarTurnoIzquierda(cartaIzq);
+        if (combateTerminado) return;
+        EjecutarTurnoEnemigo(accion);
+        if (combateTerminado) return;
+        EjecutarTurnoDerecha(cartaDer);
+        if (combateTerminado) return;
+        esTurnoJugador = true;
+        
+    }
+
+    void EjecutarTurnoEnemigo(int accion)
+    {
+
+        if (accion < 7)
+        {
+            float danoAleatorio = Random.Range(15, 21);
+            enemigo.ataqueEnemigo.SetActive(false);
+            jugador.RecibirDano(danoAleatorio);
+            
+        }
+        else
+        {
+            enemigo.Curar(10);
+            enemigo.curaEnemigo.SetActive(false);
+        }
+
+        if (jugador.vidaActual <= 0)
+        {
+            combateTerminado = true;
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
+            Debug.Log("El jugador ha muerto");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+        else
+        {
+            finTurno();
+            //jugador.quitarDefensa();
+            esTurnoJugador = true;
+        }
+    }
+
+    void finTurno()
+    {
+        Debug.Log("Vida jugador: " + jugador.vidaActual + "\nVida enemigo: " + enemigo.vidaActual);
+    }
+
+
+}
+using UnityEngine;
+
+public class PlayerScript : MonoBehaviour
+{
+    public float vidaMaxima = 100f;
+    public float vidaActual;
+
+    public float defensaActual= 0f;
+    private float danoRecibido;
+
+    public BarraVida3D barraDeVida;
+    public Defensa defensa;
+
+    void Start()
+    {
+        vidaActual = vidaMaxima;
+        //Defender(15); //Puedes iniciar con esta defensa si quieres comprobar que funciona bien
+        ActualizarVisual();
+    }
+
+    public void RecibirDano(float cantidad)
+    {
+        danoRecibido = cantidad;
+
+        if (defensaActual > 0)
+        {
+            if (defensaActual >= cantidad)
+            {
+                defensaActual -= cantidad;
+                danoRecibido=0;
+            }
+            else
+            {
+                danoRecibido = cantidad - defensaActual;
+                defensaActual=0;
+            }
+            float danoCubierto = cantidad - danoRecibido;
+            Debug.Log("Has cubierto " + danoCubierto + "gracias a tu defensa");
+
+        }
+        defensa.ActualizarDefensa(defensaActual);
+        vidaActual = Mathf.Clamp(
+            vidaActual - danoRecibido, 0f, vidaMaxima
+        );
+
+        Debug.Log("El enemigo te ha hecho " + danoRecibido + " puntos de daño");
+
+        ActualizarVisual();
+
+        if (vidaActual <= 0f)
+        {
+            // Morir();
+        }
+    }
+
+    public void Curar(float cantidad)
+    {
+        vidaActual = Mathf.Clamp(vidaActual + cantidad, 0f, vidaMaxima);
+
+        Debug.Log("Te has curado " + cantidad + " puntos de salud");
+
+        ActualizarVisual();
+    }
+
+    public void Defender(float cantidad)
+    {
+        defensaActual += cantidad;
+        defensa.ActualizarDefensa(defensaActual);
+    }
+
+    /*public void quitarDefensa()
+    {
+        defensaActual=0;
+        defensa.ActualizarDefensa(0);
+    }*/
+
+    public void ActualizarVisual()
+    {
+        
+            barraDeVida.ActualizarVida(vidaActual, vidaMaxima);
+        
+    }
+}using UnityEngine;
+
+public class Tablero : MonoBehaviour
+{
+    public bool esDiestro;
+    public bool manoOcupada;
+    void Start()
+    {
+        manoOcupada=false;
+    }
+    void OnMouseDown()
+    {
+        Debug.Log("Se puede clickar perfectamente en esta mano");
+        if (!manoOcupada)
+        {
+            manoOcupada=GestorCartas.EnviarMano(esDiestro);
+        }
+    }
+    void Update()
+    {
+        if (GestorCartas.InicioRonda)
+        {
+            manoOcupada=false;
+        }
+    }
+}

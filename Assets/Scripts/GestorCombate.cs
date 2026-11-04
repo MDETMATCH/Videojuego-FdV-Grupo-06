@@ -26,6 +26,7 @@ public class GestorCombate : MonoBehaviour
 
     jugador.ActualizarVisual();
     enemigo.ActualizarVisual();
+    calcularAtaqueEnemigo();
 }
     /*void Update()
     {
@@ -100,18 +101,29 @@ public class GestorCombate : MonoBehaviour
     
     public void EjecutarTurnoJugador(Carta cartaIzq, Carta cartaDer)
     {   
-        enemigo.efectoEstado();
         if (!esTurnoJugador || combateTerminado)
         {
             return;
         }
+        enemigo.efectoEstado();
 
+        if (enemigo.vidaActual <= 0)
+        {
+            Debug.Log("El enemigo ha muerto");
+            jugador.vidaActual=jugador.vidaMaxima;
+            enemigo.vidaActual=enemigo.vidaMaxima;
+            combateTerminado = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+        
         EjecutarTurnoIzquierda(cartaIzq);
         if (combateTerminado) return;
         EjecutarTurnoEnemigo(accion);
         if (combateTerminado) return;
         EjecutarTurnoDerecha(cartaDer);
         if (combateTerminado) return;
+        
+        calcularAtaqueEnemigo();
         esTurnoJugador = true;
         
     }
@@ -148,6 +160,14 @@ public class GestorCombate : MonoBehaviour
         }
     }
 
+    void calcularAtaqueEnemigo()
+    {
+        accion = Random.Range(0, 10);
+        if(accion < 7)
+            enemigo.ataqueEnemigo.SetActive(true);
+        else
+            enemigo.curaEnemigo.SetActive(true);
+    }
     void finTurno()
     {
         Debug.Log("Vida jugador: " + jugador.vidaActual + "\nVida enemigo: " + enemigo.vidaActual);

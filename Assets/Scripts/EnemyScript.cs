@@ -10,12 +10,17 @@ public class EnemyScript : MonoBehaviour
     public GameObject curaEnemigo;
     public BarraVida3D barraDeVida;
 
-    void Start()
+    void Awake()
     {
-        vidaActual = vidaMaxima;
         ataqueEnemigo.SetActive(false);
         curaEnemigo.SetActive(false);
         imagenEstado.SetActive(false);
+        
+    }
+    
+    void Start()
+    {
+        vidaActual = vidaMaxima;
         ActualizarVisual();
     }
     public void efectoEstado(){

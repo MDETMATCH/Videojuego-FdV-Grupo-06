@@ -199,15 +199,6 @@ public class GestorCartas : MonoBehaviour
                 numEnBaraja--;
             }
         }
-        GestorCombate.Instance.accion = Random.Range(0, 10);
-        if (GestorCombate.Instance.accion < 7)
-        {
-            GestorCombate.Instance.enemigo.ataqueEnemigo.SetActive(true);
-        }
-        else
-        {
-            GestorCombate.Instance.enemigo.curaEnemigo.SetActive(true);
-        }
     }
 
     static Carta SeleccionRandomCartaIzq()
@@ -256,15 +247,6 @@ public class GestorCartas : MonoBehaviour
             juego[HuecoIzq]=izq;
             numEnBaraja--;
             cartasUseManoIzq++;
-        }
-        GestorCombate.Instance.accion = Random.Range(0, 10);
-        if (GestorCombate.Instance.accion < 7)
-        {
-            GestorCombate.Instance.enemigo.ataqueEnemigo.SetActive(true);
-        }
-        else
-        {
-            GestorCombate.Instance.enemigo.curaEnemigo.SetActive(true);
         }
     }
 
