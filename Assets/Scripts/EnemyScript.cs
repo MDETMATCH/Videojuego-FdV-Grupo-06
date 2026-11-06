@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyScript : MonoBehaviour
 {
-    public float vidaMaxima = 80f;
+    public float vidaMaxima = 100f;
     public float vidaActual;
     public bool estado = false;
     public GameObject imagenEstado;
