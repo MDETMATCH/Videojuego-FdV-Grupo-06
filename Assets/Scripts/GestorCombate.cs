@@ -43,7 +43,8 @@ public class GestorCombate : MonoBehaviour
     {
         if (cartaIzq.tipo.Equals("Defensa"))
         {
-            jugador.Defender(cartaIzq.poder);
+            danoCarta = Random.Range(5,11);
+            jugador.Defender(danoCarta);
             Debug.Log("El jugador se protege");
         }
         else if (cartaIzq.tipo == "Estado")
@@ -133,14 +134,14 @@ public class GestorCombate : MonoBehaviour
 
         if (accion < 7)
         {
-            float danoAleatorio = Random.Range(15, 21);
+            float danoAleatorio = Random.Range(20, 26);
             enemigo.ataqueEnemigo.SetActive(false);
             jugador.RecibirDano(danoAleatorio);
             
         }
         else
         {
-            enemigo.Curar(10);
+            enemigo.Curar(20);
             enemigo.curaEnemigo.SetActive(false);
         }
 
