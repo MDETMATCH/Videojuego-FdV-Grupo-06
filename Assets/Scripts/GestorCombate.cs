@@ -9,6 +9,11 @@ public class GestorCombate : MonoBehaviour
     public bool esTurnoJugador = true;
     public bool combateTerminado = false;
 
+    private bool sinergDD = false;
+    private bool sinergED = false;
+    private bool sinergDC = false;
+    private bool sinergEC = false;
+
     
     public PlayerScript jugador;
     public EnemyScript enemigo;
@@ -38,7 +43,22 @@ public class GestorCombate : MonoBehaviour
         }
     }*/
     
+    public void ComprobarSinergias(Carta cartaIzq, Carta cartaDer)
+    {
+        ResetearSingergias();
+        sinergDD = cartaIzq.nombre=="Plato" && cartaDer.nombre=="Tenedor";
+        sinergDC = cartaIzq.nombre=="Papel Albal" && cartaDer.nombre=="Bocata BQ";
+        sinergED = cartaIzq.nombre=="Cutter Ox" && cartaDer.nombre=="Cuchillo";
+        sinergEC = cartaIzq.nombre=="Mechero" && cartaDer.nombre=="Desodorante";
 
+    }
+    public void ResetearSingergias()
+    {
+        sinergDC = false;
+        sinergDD = false;
+        sinergEC = false;
+        sinergED = false;
+    }
     public void EjecutarTurnoIzquierda(Carta cartaIzq)
     {
         if (cartaIzq.tipo.Equals("Defensa"))
@@ -49,7 +69,14 @@ public class GestorCombate : MonoBehaviour
         }
         else if (cartaIzq.tipo == "Estado")
         {
-            enemigo.RecibirDano(cartaIzq.poder);
+            float danoEstado = cartaIzq.poder;
+            if (sinergEC)
+            {
+                danoEstado +=5;
+                enemigo.danoEstadoExtra=5;
+                Debug.Log("Sinergia Mechero y Desodorante activada: Lanzallamas casero, haces 5 de daño de estado extra");
+            }
+            enemigo.RecibirDano(danoEstado);
             enemigo.estado = true;
             enemigo.imagenEstado.SetActive(true);
             Debug.Log("El jugador realiza estado");
@@ -74,12 +101,24 @@ public class GestorCombate : MonoBehaviour
         {
             
             danoCarta = Random.Range(15,21);
+            if (sinergED)
+            {
+                danoCarta+=10;
+                Debug.Log("Sinergia Cuchillo y Cutter activada: Realizas un doble corte provocando una herida profunda de +10 de daño");
+            }
             enemigo.RecibirDano(danoCarta);
             Debug.Log("El jugador realiza "+ danoCarta +" al enemigo");
 
         }else if (cartaDer.tipo.Equals("Cura"))
         {
-            jugador.Curar(cartaDer.poder);
+            float curacion=cartaDer.poder;
+            if (sinergDC)
+            {
+                curacion+=10;
+                Debug.Log("Sinergia Papel Abal y Bocata BQ activada: Te preparas un bocata y recibes +15 de curacion");
+            }
+
+            jugador.Curar(curacion);
             Debug.Log("El jugador se cura");
         }
         
@@ -116,6 +155,7 @@ public class GestorCombate : MonoBehaviour
             combateTerminado = true;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+        ComprobarSinergias(cartaIzq,cartaDer);
         
         EjecutarTurnoIzquierda(cartaIzq);
         if (combateTerminado) return;
@@ -134,7 +174,12 @@ public class GestorCombate : MonoBehaviour
 
         if (accion < 7)
         {
-            float danoAleatorio = Random.Range(20, 26);
+            float danoAleatorio = Random.Range(25, 30);
+            if (sinergDD)
+            {
+                danoAleatorio-=10;
+                Debug.Log("Sinergia de Tenedor y Plato Activada: El enemigo sufre el chirrido hace 10 menos de daño");
+            }
             enemigo.ataqueEnemigo.SetActive(false);
             jugador.RecibirDano(danoAleatorio);
             

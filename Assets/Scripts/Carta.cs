@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using System.Collections.Generic;
 using Object = System.Object;
+using TMPro;
 
 public class Carta : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class Carta : MonoBehaviour
     public bool cartaSel=false;
     public float poder;
     public bool esDiestro;
+    public string nombre;
+    public TMP_Text textoCarta;
     private Rigidbody _rigid;
 
     public bool Usada;

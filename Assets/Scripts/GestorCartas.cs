@@ -50,10 +50,19 @@ public class GestorCartas : MonoBehaviour
         cantidad=tamBarajaMax;
         baraja=new List<Carta>();
         juego=new Carta[8];
-        for(int i=0; i<5; i++)
+        for(int i=0; i<6; i++)
         {
             GameObject Defensa=Instantiate(cartaDefensa);
             Carta def=Defensa.GetComponent<Carta>();
+            if (i < 3)
+            {
+                def.nombre="Plato";
+            }
+            else
+            {
+                def.nombre="Papel Albal";
+            }
+            ConfigurarTextoCarta(def, "(De)");
             def.gameObject.SetActive(false);
             //c1.tipo="Daño";
             //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
@@ -61,30 +70,57 @@ public class GestorCartas : MonoBehaviour
             baraja.Add(def);
         }
 
-        for (int i=0; i<5; i++)
+        for (int i=0; i<4; i++)
         {
             GameObject Estado=Instantiate(cartaEstado);
             Carta es=Estado.GetComponent<Carta>();
+             if (i < 2)
+            {
+                es.nombre="Mechero";
+            }
+            else
+            {
+                es.nombre="Cutter Ox";
+            }
+            ConfigurarTextoCarta(es, "(E)");
             es.gameObject.SetActive(false);
             //c1.tipo="Daño";
             //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
             //g1.GetComponent<Text>().text=c1.tipo;
             baraja.Add(es);
         }
-        for(int i = 0; i < 5; i++)
+        for(int i = 0; i < 6; i++)
         {
             GameObject Daño=Instantiate(cartaDaño);
             Carta c1=Daño.GetComponent<Carta>();
+             if (i < 3)
+            {
+                c1.nombre="Tenedor";
+            }
+            else
+            {
+                c1.nombre="Cuchillo";
+            }
+            ConfigurarTextoCarta(c1, "(D)");
             c1.gameObject.SetActive(false);
             //c1.tipo="Daño";
             //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
             //g1.GetComponent<Text>().text=c1.tipo;
             baraja.Add(c1);
         }  
-        for(int i=0; i<5 ; i++)
+        for(int i=0; i<4 ; i++)
         {
             GameObject Cura=Instantiate(cartaCura);
             Carta c1=Cura.GetComponent<Carta>();
+             if (i < 2)
+            {
+                c1.nombre="Desodorante";
+            }
+            else
+            {
+                c1.nombre="Bocata BQ";
+            }
+            ConfigurarTextoCarta(c1, "(C)");
             c1.gameObject.SetActive(false);
             //c1.tipo="Cura";
             //GameObject g1=Game
@@ -94,6 +130,10 @@ public class GestorCartas : MonoBehaviour
         }
         MostrarPantalla();
         
+    }
+    private void ConfigurarTextoCarta(Carta carta,string etiqueta)
+    {
+        carta.textoCarta.text = $"{carta.nombre}{etiqueta}";
     }
 
     // Update is called once per frame

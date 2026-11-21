@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class EnemyScript : MonoBehaviour
 {
     public float vidaMaxima = 100f;
     public float vidaActual;
     public bool estado = false;
+    public float danoEstadoExtra=0f;
     public GameObject imagenEstado;
     public GameObject ataqueEnemigo;
     public GameObject curaEnemigo;
@@ -25,8 +27,10 @@ public class EnemyScript : MonoBehaviour
     }
     public void efectoEstado(){
         if(estado){
-            vidaActual = Mathf.Clamp(vidaActual - 5, 0f, vidaMaxima);
+            float danoEstado = 5 + danoEstadoExtra;
+            vidaActual = Mathf.Clamp(vidaActual - danoEstado, 0f, vidaMaxima);
             estado = false;
+            danoEstadoExtra=0;
 
             imagenEstado.SetActive(false);
             Debug.Log("Has hecho 5 puntos de daño al enemigo");

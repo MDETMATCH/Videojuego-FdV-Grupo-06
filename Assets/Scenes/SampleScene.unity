@@ -2303,7 +2303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9170944284211905660, guid: 668601e63d82fd041b312d45b7ed836c, type: 3}
       propertyPath: m_text
-      value: 20-25
+      value: 25-30
       objectReference: {fileID: 0}
     - target: {fileID: 9170944284211905660, guid: 668601e63d82fd041b312d45b7ed836c, type: 3}
       propertyPath: m_fontSize
