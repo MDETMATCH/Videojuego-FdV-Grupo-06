@@ -139,7 +139,7 @@ public class GestorCombate : MonoBehaviour
         }
     }
     
-    public void EjecutarTurnoJugador(Carta cartaIzq, Carta cartaDer)
+    public void EjecutarTurnoJugador(Carta cartaIzq1,Carta cartaIzq2,Carta cartaDer1, Carta cartaDer2)
     {   
         if (!esTurnoJugador || combateTerminado)
         {
@@ -155,13 +155,40 @@ public class GestorCombate : MonoBehaviour
             combateTerminado = true;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
-        ComprobarSinergias(cartaIzq,cartaDer);
+        if(cartaIzq1!=null && cartaDer1!=null){
+            ComprobarSinergias(cartaIzq1,cartaDer1);
+        }else if (cartaIzq1!=null && cartaDer2!=null)
+        {
+            ComprobarSinergias(cartaIzq1,cartaDer2);
+        }
+        if (cartaIzq2!=null && cartaDer1!=null)
+        {
+            ComprobarSinergias(cartaIzq2,cartaDer1);
+        }else if (cartaIzq2!=null && cartaDer2!=null)
+        {
+            ComprobarSinergias(cartaIzq2,cartaDer2);
+        }
+        if (cartaIzq1!=null)
+        {
+            EjecutarTurnoIzquierda(cartaIzq1);
+        }
+        if (cartaIzq2!=null)
+        {
+            EjecutarTurnoIzquierda(cartaIzq2);
+        }
         
-        EjecutarTurnoIzquierda(cartaIzq);
         if (combateTerminado) return;
         EjecutarTurnoEnemigo(accion);
         if (combateTerminado) return;
-        EjecutarTurnoDerecha(cartaDer);
+        if (cartaDer1!=null)
+        {
+            EjecutarTurnoDerecha(cartaDer1);
+        }
+        if (cartaDer2!=null)
+        {
+            EjecutarTurnoDerecha(cartaDer2);
+        }
+        
         if (combateTerminado) return;
         
         calcularAtaqueEnemigo();
