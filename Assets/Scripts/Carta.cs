@@ -10,11 +10,12 @@ public class Carta : MonoBehaviour
     // gameObject ranuraPrefab;
     private float desSelecCarta=1f;
 
-    public bool enMano=false;
+    public bool enMano=false; 
     public string tipo;
     public string mano;
     public bool cartaSel=false;
     public float poder;
+    public float peso;
     public bool esDiestro;
     public string nombre;
     public TMP_Text textoCarta;

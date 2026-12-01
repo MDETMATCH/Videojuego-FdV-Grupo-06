@@ -66,7 +66,13 @@ public class GestorCartas : MonoBehaviour
         {
             GameObject Defensa=Instantiate(cartaDefensa);
             Carta def=Defensa.GetComponent<Carta>();
-            if (i < 3)
+            if(i<1){
+                def.nombre="Manta";
+                def.tipo = "Defensa2";
+                def.poder = def.poder*2+5;
+                def.peso++;
+            }
+            else if (i < 3)
             {
                 def.nombre="Plato";
             }
@@ -86,7 +92,13 @@ public class GestorCartas : MonoBehaviour
         {
             GameObject Estado=Instantiate(cartaEstado);
             Carta es=Estado.GetComponent<Carta>();
-             if (i < 2)
+            if(i<1){
+                es.nombre="Bombilla";
+                es.tipo = "Estado2";
+                es.poder = es.poder*2;
+                es.peso++;
+            }
+            else if (i < 2)
             {
                 es.nombre="Mechero";
             }
@@ -105,9 +117,16 @@ public class GestorCartas : MonoBehaviour
         {
             GameObject Daño=Instantiate(cartaDaño);
             Carta c1=Daño.GetComponent<Carta>();
-             if (i < 3)
+            if(i<1){
+                c1.nombre="sarten";
+                c1.tipo = "Daño2";
+                c1.poder = c1.poder*2+5;
+                c1.peso++;
+            }
+            else if (i < 3)
             {
                 c1.nombre="Tenedor";
+                
             }
             else
             {
@@ -124,7 +143,13 @@ public class GestorCartas : MonoBehaviour
         {
             GameObject Cura=Instantiate(cartaCura);
             Carta c1=Cura.GetComponent<Carta>();
-             if (i < 2)
+            if(i<1){
+                c1.nombre="Macarrones con tomate";
+                c1.tipo = "Cura2";
+                c1.poder = c1.poder*2+5;
+                c1.peso++;
+            }
+            else if (i < 2)
             {
                 c1.nombre="Desodorante";
             }
@@ -145,7 +170,19 @@ public class GestorCartas : MonoBehaviour
     }
     private void ConfigurarTextoCarta(Carta carta,string etiqueta)
     {
-        carta.textoCarta.text = $"{carta.nombre}{etiqueta}";
+        if(etiqueta.Equals("(De)")){
+            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Aplica {carta.poder-5}-{carta.poder} de defensa";
+        }
+        else if(etiqueta.Equals("(E)")){
+            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Quema al enemigo y provoca {carta.poder} de daño por 2 turnos";
+        }
+        else if(etiqueta.Equals("(D)")){
+            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Haz {carta.poder-5}-{carta.poder} daño al enemigo";
+        }
+        else if(etiqueta.Equals("(C)")){ 
+            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Cúrate {carta.poder} puntos de vida";
+        }
+        
     }
 
     // Update is called once per frame
@@ -195,7 +232,7 @@ public class GestorCartas : MonoBehaviour
             seleccionada=juego[i].cartaSel;
             i++; //Buscas la posición de la carta seleccionada
         }
-        if (seleccionada && maximoCartasUso>cartaTurno)
+        if (seleccionada && maximoCartasUso>cartaTurno+juego[i-1].peso)
         {
             seleccionada=false;
             if (manoDer)
@@ -253,7 +290,15 @@ public class GestorCartas : MonoBehaviour
                     Debug.Log("Se envia a la mano izquierda");
                 }
             }
-            cartaTurno++;
+            Debug.Log(juego[i-1].peso);
+            if(juego[i-1].peso == 1) {
+                
+                cartaTurno += 2;
+            }
+            else{
+                cartaTurno++;
+            }
+            
             Debug.Log("Se pueden utilizar aun " + (maximoCartasUso-cartaTurno));
             return seleccionada;
             

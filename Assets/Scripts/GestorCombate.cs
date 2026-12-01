@@ -65,7 +65,13 @@ public class GestorCombate : MonoBehaviour
         {
             danoCarta = Random.Range(5,11);
             jugador.Defender(danoCarta);
-            Debug.Log("El jugador se protege");
+            Debug.Log("El jugador se protege"); 
+        }
+        else if (cartaIzq.tipo.Equals("Defensa2"))
+        {
+            danoCarta = Random.Range(15,26);
+            jugador.Defender(danoCarta);
+            Debug.Log("El jugador se protege"); 
         }
         else if (cartaIzq.tipo == "Estado")
         {
@@ -76,6 +82,14 @@ public class GestorCombate : MonoBehaviour
                 enemigo.danoEstadoExtra=5;
                 Debug.Log("Sinergia Mechero y Desodorante activada: Lanzallamas casero, haces 5 de daño de estado extra");
             }
+            enemigo.RecibirDano(danoEstado);
+            enemigo.estado = true;
+            enemigo.imagenEstado.SetActive(true);
+            Debug.Log("El jugador realiza estado");
+        }
+        else if (cartaIzq.tipo == "Estado2")
+        {
+            float danoEstado = cartaIzq.poder;
             enemigo.RecibirDano(danoEstado);
             enemigo.estado = true;
             enemigo.imagenEstado.SetActive(true);
@@ -109,7 +123,16 @@ public class GestorCombate : MonoBehaviour
             enemigo.RecibirDano(danoCarta);
             Debug.Log("El jugador realiza "+ danoCarta +" al enemigo");
 
-        }else if (cartaDer.tipo.Equals("Cura"))
+        }
+        if (cartaDer.tipo.Equals("Daño2"))
+        {
+            
+            danoCarta = Random.Range(35,45);
+            enemigo.RecibirDano(danoCarta);
+            Debug.Log("El jugador realiza "+ danoCarta +" al enemigo");
+
+        }
+        else if (cartaDer.tipo.Equals("Cura"))
         {
             float curacion=cartaDer.poder;
             if (sinergDC)
@@ -118,6 +141,12 @@ public class GestorCombate : MonoBehaviour
                 Debug.Log("Sinergia Papel Abal y Bocata BQ activada: Te preparas un bocata y recibes +15 de curacion");
             }
 
+            jugador.Curar(curacion);
+            Debug.Log("El jugador se cura");
+        }
+        else if (cartaDer.tipo.Equals("Cura2"))
+        {
+            float curacion=cartaDer.poder;
             jugador.Curar(curacion);
             Debug.Log("El jugador se cura");
         }
