@@ -72,7 +72,7 @@ public class GestorCombate : MonoBehaviour
         {
             foreach (Carta cartaDer in cartasDer)
             {
-                sinergDD |= cartaIzq.nombre == "Plato" && cartaDer.nombre == "Tenedor";
+                sinergDD |= cartaIzq.nombre == "Plato" && cartaDer.nombre == "Tenedor"; // a |= b es lo mismo que a = a || b
                 sinergDC |= cartaIzq.nombre == "Papel Albal" && cartaDer.nombre == "Bocata BQ";
                 sinergED |= cartaIzq.nombre == "Cutter Ox" && cartaDer.nombre == "Cuchillo";
                 sinergEC |= cartaIzq.nombre == "Mechero" && cartaDer.nombre == "Desodorante";
