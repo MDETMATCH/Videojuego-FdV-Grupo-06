@@ -1,5 +1,5 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class BarraVida3D : MonoBehaviour
 {
@@ -10,26 +10,18 @@ public class BarraVida3D : MonoBehaviour
 
     void Awake()
     {
-        
+        if (relleno != null)
+        {
             escalaInicial = relleno.localScale;
-      
+        }
     }
 
     public void ActualizarVida(float vidaActual, float vidaMaxima)
     {
-        float porcentaje;
+        float porcentaje = (vidaMaxima > 0f) ? Mathf.Clamp01(vidaActual / vidaMaxima) : 0f;
 
-        if (vidaMaxima > 0f)
+        if (relleno != null)
         {
-            porcentaje = vidaActual / vidaMaxima;
-            porcentaje = Mathf.Clamp01(porcentaje);
-        }
-        else
-        {
-            porcentaje = 0f;
-        }
-
-       
             Vector3 escala = escalaInicial;
             escala.x = escalaInicial.x * porcentaje;
             relleno.localScale = escala;
@@ -37,10 +29,11 @@ public class BarraVida3D : MonoBehaviour
             Vector3 posicion = relleno.localPosition;
             posicion.x = -escalaInicial.x * (1f - porcentaje) / 2f;
             relleno.localPosition = posicion;
-  
+        }
 
-       
+        if (textoVida != null)
+        {
             textoVida.text = Mathf.RoundToInt(Mathf.Clamp(vidaActual, 0f, vidaMaxima)).ToString();
-      
+        }
     }
 }

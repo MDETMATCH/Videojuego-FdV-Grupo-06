@@ -1,97 +1,54 @@
-using System;
-using UnityEngine;
-using System.Collections.Generic;
-using Object = System.Object;
 using TMPro;
+using UnityEngine;
 
 public class Carta : MonoBehaviour
 {
-    //Cuando tenga hecho tambien la ranura, vamos a crear un gameObject de la ranura
-    // gameObject ranuraPrefab;
-    private float desSelecCarta=1f;
-
-    public bool enMano=false; 
+    [Header("Configuración de Carta")] //Esto permite agrupar en el editor de Unity los campos para que se vea mejor
     public string tipo;
-    public string mano;
-    public bool cartaSel=false;
     public float poder;
-    public float peso;
+    public int peso;
     public bool esDiestro;
-    public string nombre;
     public TMP_Text textoCarta;
-    private Rigidbody _rigid;
 
-    public bool Usada;
-    private GestorCombate gestor;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
-    void Start()
-    {
-        _rigid=GetComponent<Rigidbody>();
-    }
+    [Header("Ajustes Visuales")] 
+    [SerializeField] private float desSelecCarta = 1f; //SerializeField permite que una variable privada se vea y pueda modificar en el editor
 
-    /*void OnMouseEnter()
-    {
-        if (Input.GetMouseButtonDown(0))
-        {
-            if (!cartaSel)
-            {
-                SeleccionarCarta();
-                cartaSel=true;
-            }
-            else
-            {
-                NoSeleccionarCarta();
-                cartaSel=false;
-            }
-        }
-    }
-    */
-    // Update is called once per frame
+    [HideInInspector] public string nombre; //HideInInspector justo lo contrario, que una variable pública no se vea.
+    [HideInInspector] public bool enMano = false;
+    [HideInInspector] public bool cartaSel = false;
+    [HideInInspector] public bool Usada = false;
+
     void OnMouseDown()
     {
         if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
         {
-            return;   
+            return;
         }
-        
-        if(!enMano){
-            if (!cartaSel)
-            {
-                if (GestorCartas.EstaSeleccionada())
-                {
-                    SeleccionarCarta();
-                    cartaSel=true;
-                    Debug.Log("Selecciono una carta por otra");
-                }
-                else
-                {
-                    SeleccionarCarta();
-                    cartaSel=true; 
-                    Debug.Log("Selecciono una carta"); 
-                }
-            
-            }else
-            {
-                NoSeleccionarCarta();
-                cartaSel=false;
-                Debug.Log("Deselecciono una carta"); 
-            }
+
+        if (enMano) return;
+
+        if (!cartaSel)
+        {
+            GestorCartas.Instance.DeseleccionarCartaActual();
+            SeleccionarCarta();
+            Debug.Log("Selecciono carta: " + nombre);
+        }
+        else
+        {
+            NoSeleccionarCarta();
+            Debug.Log("Deselecciono carta: " + nombre);
         }
     }
-    void Update()
-    {
 
-        
-
-    }
     private void SeleccionarCarta()
     {
-        transform.position=new Vector3(transform.position.x,transform.position.y + desSelecCarta,transform.position.z);    
+        cartaSel = true;
+        transform.position += new Vector3(0f, desSelecCarta, 0f);
     }
+
     public void NoSeleccionarCarta()
     {
-        transform.position=new Vector3(transform.position.x, transform.position.y- desSelecCarta,transform.position.z);
+        cartaSel = false;
+        transform.position -= new Vector3(0f, desSelecCarta, 0f);
     }
-    
 }

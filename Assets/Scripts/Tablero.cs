@@ -1,27 +1,45 @@
 using UnityEngine;
 
-public class Tablero : MonoBehaviour
+public class Tablero : MonoBehaviour //Hay que cambiarle el nombre al script a Mano para que sea mas consistente, que queda raro
 {
     public bool esDiestro;
-    public bool manoOcupada;
+    [HideInInspector] public bool manoOcupada;
     public int numMano;
+    [HideInInspector] public bool estaBloqueada = false;
+
     void Start()
     {
-        manoOcupada=false;
+        manoOcupada = false;
+        estaBloqueada = false;
+        GestorCartas.Instance.RegistrarMano(this);
     }
+
     void OnMouseDown()
     {
-        Debug.Log("Se puede clickar perfectamente en esta mano");
+        if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
+        {
+            return;
+        }
+
+        if (estaBloqueada)
+        {
+            Debug.Log("Esta mano está bloqueada durante este turno");
+            return;
+        }
+
         if (!manoOcupada)
         {
-            manoOcupada=GestorCartas.EnviarMano(esDiestro,numMano);
+            manoOcupada = GestorCartas.Instance.EnviarMano(esDiestro, numMano);
         }
     }
-    void Update()
+
+    public void LiberarMano()
     {
-        if (GestorCartas.InicioRonda)
-        {
-            manoOcupada=false;
-        }
+        manoOcupada = false;
+    }
+
+    public void EstablecerBloqueo(bool bloqueada)
+    {
+        estaBloqueada = bloqueada;
     }
 }

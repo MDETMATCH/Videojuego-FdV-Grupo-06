@@ -1,555 +1,415 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 public class GestorCartas : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
+    public static GestorCartas Instance { get; private set; }
+
+    [Header("Prefabs de Cartas")]
     public GameObject cartaDaño;
     public GameObject cartaCura;
-
     public GameObject cartaDefensa;
-
-    /*De momento, las cartas de estado no las tenemos
-    definidas del todo, entonces se pone una carta general
-    y luego se van añadiendo las necesarias*/
     public GameObject cartaEstado;
 
+    [Header("Visuales de Baraja")]
     public BarajaVisual BarajaVista;
     public BarajaVisual PilaDescartes;
-    public static int tamBarajaMax=20;
 
-    //Vamos a meter un contador de cartas usadas en cada tipo de mano
-    public static int cartasUseManoIzq;
-    public static int cartasUseManoDer;
-    /*Tengo que crear una randomización de las cartas que sea 
-    efectiva para que pueda generar una sensación de aleatoriedad.
-    Ademas de poder crear una baraja de descartes*/
-    public static List<Carta> baraja;
+    [Header("Reglas del Turno")]
+    public int tamBarajaMax = 20;
+    public int maximoCartasUso = 2;
+    private int pesoMaximoBase = 2;
+    private int penalizacionPeso = 0;
+    private int slotsPorManoActual = 1;
+    private bool slotsConfigurados = false;
 
-    //Creo un Array de cartas en el que vamos a ir colocando las cartas que entran en juego
-    public static Carta[] juego;
+    private List<Carta> baraja = new List<Carta>();
+    private Carta[] juego = new Carta[8];
 
-    public static bool InicioRonda=true;
-    public static bool turnoIniciado = false;
-    
-    public static int posManoIzq1;
-    public static int posManoIzq2;
-    public static int posManoDer1;
-    public static int posManoDer2;
+    private int[] posManosIzq = { -1, -1 };
+    private int[] posManosDer = { -1, -1 };
+    private int cartaTurno = 0;
 
-    private static int numEnBaraja;
+    private List<Tablero> manosRegistradas = new List<Tablero>();
 
-    //public GameObject CartaPrefab;
-    private static int cantidad;
-    public static int cartaTurno;
-    //IMPORTANTISIMO:La siguiente variable va a definir el número de cartas que se pueden
-    //utilizar como máximo en cada turno, para tenerlo en cuenta en los otros combates
-    public static int maximoCartasUso=2;
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
     void Start()
     {
-        posManoDer1=-1;
-        posManoDer2=-1;
-        posManoIzq1=-1;
-        posManoIzq2=-1;
-        cartaTurno=0;
-        numEnBaraja=tamBarajaMax;
-        cartasUseManoIzq=0;
-        cartasUseManoDer=0;
-        cantidad=tamBarajaMax;
-        baraja=new List<Carta>();
-        juego=new Carta[8];
-        for(int i=0; i<6; i++)
+        InicializarBaraja();
+        MostrarCartasIniciales();
+        ActualizarContadoresVisuales();
+    }
+    public void ConfigurarPesoMaximo(int nuevoPeso)
+    {
+        pesoMaximoBase = nuevoPeso;
+        penalizacionPeso = 0;
+        maximoCartasUso = pesoMaximoBase;
+    }
+    public void ConfigurarSlotsPorMano(int slotsPorMano)
+    {
+        slotsPorManoActual = slotsPorMano;
+        slotsConfigurados = true;
+
+        foreach (Tablero mano in manosRegistradas)
         {
-            GameObject Defensa=Instantiate(cartaDefensa);
-            Carta def=Defensa.GetComponent<Carta>();
-            if(i<1){
-                def.nombre="Manta";
-                def.tipo = "Defensa2";
-                def.poder = def.poder*2+5;
-                def.peso++;
-            }
-            else if (i < 3)
+            if (mano != null)
             {
-                def.nombre="Plato";
+                mano.gameObject.SetActive(mano.numMano <= slotsPorManoActual);
             }
-            else
+        }
+    }
+
+    public void AplicarPenalizacionPeso(int cantidad)
+    {
+        penalizacionPeso += cantidad;
+        maximoCartasUso = Mathf.Max(1, pesoMaximoBase - penalizacionPeso);
+        Debug.Log("Penalización activa: tu peso máximo para el próximo turno es " + maximoCartasUso);
+    }
+
+    public void BloquearManoAleatoria()
+    {
+        bool bloquearDerecha = Random.Range(0, 2) == 0; //Elige si verdadero o falso random
+
+        foreach (Tablero mano in manosRegistradas)
+        {
+            if (mano != null && mano.gameObject.activeInHierarchy && mano.esDiestro == bloquearDerecha)
             {
-                def.nombre="Papel Albal";
+                mano.EstablecerBloqueo(true);
             }
-            ConfigurarTextoCarta(def, "(De)");
-            def.gameObject.SetActive(false);
-            //c1.tipo="Daño";
-            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
-            //g1.GetComponent<Text>().text=c1.tipo;
-            baraja.Add(def);
         }
 
-        for (int i=0; i<4; i++)
-        {
-            GameObject Estado=Instantiate(cartaEstado);
-            Carta es=Estado.GetComponent<Carta>();
-            if(i<1){
-                es.nombre="Bombilla";
-                es.tipo = "Estado2";
-                es.poder = es.poder*2;
-                es.peso++;
-            }
-            else if (i < 2)
-            {
-                es.nombre="Mechero";
-            }
-            else
-            {
-                es.nombre="Cutter Ox";
-            }
-            ConfigurarTextoCarta(es, "(E)");
-            es.gameObject.SetActive(false);
-            //c1.tipo="Daño";
-            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
-            //g1.GetComponent<Text>().text=c1.tipo;
-            baraja.Add(es);
-        }
-        for(int i = 0; i < 6; i++)
-        {
-            GameObject Daño=Instantiate(cartaDaño);
-            Carta c1=Daño.GetComponent<Carta>();
-            if(i<1){
-                c1.nombre="sarten";
-                c1.tipo = "Daño2";
-                c1.poder = c1.poder*2+5;
-                c1.peso++;
-            }
-            else if (i < 3)
-            {
-                c1.nombre="Tenedor";
-                
-            }
-            else
-            {
-                c1.nombre="Cuchillo";
-            }
-            ConfigurarTextoCarta(c1, "(D)");
-            c1.gameObject.SetActive(false);
-            //c1.tipo="Daño";
-            //GameObject g1=GameObject.FindGameObjectWithTag("TIPO");
-            //g1.GetComponent<Text>().text=c1.tipo;
-            baraja.Add(c1);
-        }  
-        for(int i=0; i<4 ; i++)
-        {
-            GameObject Cura=Instantiate(cartaCura);
-            Carta c1=Cura.GetComponent<Carta>();
-            if(i<1){
-                c1.nombre="Macarrones con tomate";
-                c1.tipo = "Cura2";
-                c1.poder = c1.poder*2+5;
-                c1.peso++;
-            }
-            else if (i < 2)
-            {
-                c1.nombre="Desodorante";
-            }
-            else
-            {
-                c1.nombre="Bocata BQ";
-            }
-            ConfigurarTextoCarta(c1, "(C)");
-            c1.gameObject.SetActive(false);
-            //c1.tipo="Cura";
-            //GameObject g1=Game
-            //Object.FindGameObjectWithTag("TIPO");
-            //g1.GetComponent<Text>().text=c1.tipo;
-            baraja.Add(c1);
-        }
-        MostrarPantalla();
-        
+        Debug.Log("Mano bloqueada para el próximo turno: " + (bloquearDerecha ? "Derecha (ambos slots)" : "Izquierda (ambos slots)"));
     }
-    private void ConfigurarTextoCarta(Carta carta,string etiqueta)
+
+    public void LimpiarPenalizacionesTurno()
     {
-        if(etiqueta.Equals("(De)")){
-            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Aplica {carta.poder-5}-{carta.poder} de defensa";
+        penalizacionPeso = 0;
+        maximoCartasUso = pesoMaximoBase;
+
+        foreach (Tablero mano in manosRegistradas)
+        {
+            if (mano != null)
+            {
+                mano.EstablecerBloqueo(false);
+            }
         }
-        else if(etiqueta.Equals("(E)")){
+    }
+
+    public void RegistrarMano(Tablero mano)
+    {
+        if (!manosRegistradas.Contains(mano))
+        {
+            manosRegistradas.Add(mano);
+            if (slotsConfigurados)
+            {
+                mano.gameObject.SetActive(mano.numMano <= slotsPorManoActual);
+            }
+        }
+    }
+
+    private void InicializarBaraja()
+    {
+        baraja.Clear();
+        CrearGrupoCartas(cartaDefensa, 6, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)");
+        CrearGrupoCartas(cartaEstado, 4, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)");
+        CrearGrupoCartas(cartaDaño, 6, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)");
+        CrearGrupoCartas(cartaCura, 4, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)");
+    }
+
+    private void CrearGrupoCartas(
+        GameObject prefab,
+        int total,
+        string nombrePesada,
+        string tipoPesada,
+        float bonusPoderPesada,
+        string nombreA,
+        int limiteA,
+        string nombreB,
+        string etiqueta)
+    {
+        for (int i = 0; i < total; i++)
+        {
+            GameObject objetoCarta = Instantiate(prefab);
+            Carta carta = objetoCarta.GetComponent<Carta>();
+
+            if (i < 1)
+            {
+                carta.nombre = nombrePesada;
+                carta.tipo = tipoPesada;
+                carta.poder = carta.poder * 2f + bonusPoderPesada;
+                carta.peso++;
+            }
+            else if (i < limiteA)
+            {
+                carta.nombre = nombreA;
+            }
+            else
+            {
+                carta.nombre = nombreB;
+            }
+
+            ConfigurarTextoCarta(carta, etiqueta);
+            carta.Usada = false;
+            carta.gameObject.SetActive(false);
+            baraja.Add(carta);
+        }
+    }
+
+    private void ConfigurarTextoCarta(Carta carta, string etiqueta)
+    {
+        if (etiqueta == "(De)")
+        {
+            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Aplica {carta.poder - 5}-{carta.poder} de defensa";
+        }
+        else if (etiqueta == "(E)")
+        {
             carta.textoCarta.text = $"{carta.nombre}{etiqueta} Quema al enemigo y provoca {carta.poder} de daño por 2 turnos";
         }
-        else if(etiqueta.Equals("(D)")){
-            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Haz {carta.poder-5}-{carta.poder} daño al enemigo";
+        else if (etiqueta == "(D)")
+        {
+            carta.textoCarta.text = $"{carta.nombre}{etiqueta} Haz {carta.poder - 5}-{carta.poder} daño al enemigo";
         }
-        else if(etiqueta.Equals("(C)")){ 
+        else if (etiqueta == "(C)")
+        {
             carta.textoCarta.text = $"{carta.nombre}{etiqueta} Cúrate {carta.poder} puntos de vida";
         }
-        
     }
 
-    // Update is called once per frame
-    void Update()
+    public void DeseleccionarCartaActual()
     {
-        BarajaVista.ActualizarNumBaraja(numEnBaraja);
-        PilaDescartes.ActualizarNumBaraja(12-numEnBaraja);
-        /*if (InicioRonda && cantidad==0)
+        for (int i = 0; i < juego.Length; i++)
         {
-            if (posManoDer==-1)
+            if (juego[i] != null && juego[i].cartaSel)
             {
-                if (posManoIzq==-1)
-                {
-                    cantidad=tamBarajaMax;
-                    numEnBaraja=tamBarajaMax;
-                    cartasUseManoDer=0;
-                    cartasUseManoIzq=0;
-                    MostrarPantalla();
-                }
+                juego[i].NoSeleccionarCarta();
+                return;
             }
-        }*/
+        }
     }
-    public static bool EstaSeleccionada()
+
+    public bool EnviarMano(bool manoDer, int numMano)
     {
-        InicioRonda=false;
-        bool seleccionada=false;
-        int i=0;
-        while (!seleccionada && i<8)
+        int indiceSeleccionada = BuscarIndiceCartaSeleccionada();
+        if (indiceSeleccionada == -1)
         {
-            seleccionada=juego[i].cartaSel;
-            i++;   
+            return false;
         }
-        if (seleccionada)
+
+        Carta carta = juego[indiceSeleccionada];
+        if (carta.esDiestro != manoDer)
         {
-            juego[i-1].NoSeleccionarCarta();
-            juego[i-1].cartaSel=false;
+            return false;
         }
-        return seleccionada;
+
+        int costeCarta = (carta.peso == 1) ? 2 : 1;
+        if (cartaTurno + costeCarta > maximoCartasUso)
+        {
+            return false;
+        }
+
+        int indiceMano = numMano - 1;
+        int[] arrayManos = manoDer ? posManosDer : posManosIzq;
+        if (indiceMano < 0 || indiceMano >= arrayManos.Length)
+        {
+            Debug.LogWarning("numMano fuera de rango en Tablero: " + numMano);
+            return false;
+        }
+
+        carta.transform.position = ObtenerPosicionMano(manoDer, numMano, carta.transform.position.z);
+        carta.enMano = true;
+        carta.cartaSel = false;
+        arrayManos[indiceMano] = indiceSeleccionada;
+        cartaTurno += costeCarta;
+
+        Debug.Log("Carta enviada a la mano " + (manoDer ? "derecha" : "izquierda") + ". Restantes este turno: " + (maximoCartasUso - cartaTurno));
+        return true;
     }
-    public static bool EnviarMano(bool manoDer,int mano)
+
+    private int BuscarIndiceCartaSeleccionada()
     {
-        InicioRonda=false;
-        bool seleccionada=false;
-        int i=0;
-        while (!seleccionada && i<8 )
+        for (int i = 0; i < juego.Length; i++)
         {
-            seleccionada=juego[i].cartaSel;
-            i++; //Buscas la posición de la carta seleccionada
-        }
-        if (seleccionada && maximoCartasUso>cartaTurno+juego[i-1].peso)
-        {
-            seleccionada=false;
-            if (manoDer)
+            if (juego[i] != null && juego[i].cartaSel)
             {
-                if (juego[i-1].esDiestro) //Si es de la mano derecha
-                {
-                    //juego[i-1].transform.position=new Vector3(,,juego[i-1].transform.position.z);
-                    if (mano==1)
-                    {
-                        juego[i-1].transform.position=new Vector3(13,1,juego[i-1].transform.position.z);
-                    }
-                    else
-                    {
-                        juego[i-1].transform.position=new Vector3(11,1,juego[i-1].transform.position.z);
-                    }
-                    juego[i-1].enMano=true;
-                    juego[i-1].cartaSel=false;
-                    seleccionada=true;
-                    if (mano==1)
-                    {
-                        posManoDer1=i-1;
-                    }
-                    else
-                    {
-                        posManoDer2=i-1;
-                    }
-                    //posManoDer=i-1;
-                    Debug.Log("Se envia a la mano derecha");
-                }
-            }else
-            {
-                if (!juego[i-1].esDiestro)
-                {
-                    if (mano==1)
-                    {
-                        juego[i-1].transform.position=new Vector3(-13,1,juego[i-1].transform.position.z);
-                    }
-                    else
-                    {
-                        juego[i-1].transform.position=new Vector3(-11,1,juego[i-1].transform.position.z);
-                    }
-                    //juego[i-1].transform.position=new Vector3(,,juego[i-1].transform.position.z);
-                    juego[i-1].enMano=true;
-                    juego[i-1].cartaSel=false;
-                    seleccionada=true;
-                    //posManoIzq=i-1;
-                    if (mano==1)
-                    {
-                        posManoIzq1=i-1;
-                    }
-                    else
-                    {
-                        posManoIzq2=i-1;
-                    } 
-                    Debug.Log("Se envia a la mano izquierda");
-                }
+                return i;
             }
-            Debug.Log(juego[i-1].peso);
-            if(juego[i-1].peso == 1) {
-                
-                cartaTurno += 2;
-            }
-            else{
-                cartaTurno++;
-            }
-            
-            Debug.Log("Se pueden utilizar aun " + (maximoCartasUso-cartaTurno));
-            return seleccionada;
-            
         }
-        return false;
-        
+        return -1;
     }
 
-
-    void MostrarPantalla()
+    private Vector3 ObtenerPosicionMano(bool esDiestro, int numMano, float zActual)
     {
-        QuitarUso(-1);
-        for (int i=0;i<4;i++)
-        {
-            Carta nueva=SeleccionRandomCartaIzq();
-            if(nueva!=null){
-                nueva.gameObject.SetActive(true);
-                nueva.transform.position=new Vector3(-2*(4-i),-2,nueva.transform.position.z);
-                juego[i]=nueva;
-                numEnBaraja--;
-            }
-        }
-        for (int i=0;i<4;i++)
-        {
-            Carta nueva=SeleccionRandomCartaDer();
-            if(nueva!=null){
-                nueva.gameObject.SetActive(true);
-                nueva.transform.position=new Vector3(2*(4-i),-2,nueva.transform.position.z);
-                juego[i+4]=nueva;
-                numEnBaraja--;
-            }
-        }
+        float x = (numMano == 1) ? 13f : 11f;
+        if (!esDiestro) x = -x;
+        return new Vector3(x, 1f, zActual);
     }
 
-    static Carta SeleccionRandomCartaIzq()
-    {        
-        int pos=Random.Range(0,10);
-        while (baraja[pos].gameObject.activeInHierarchy || baraja[pos].Usada)
-        {
-            pos=Random.Range(0,10);
-        }
-        
-        return baraja[pos];
-    }
-    static Carta SeleccionRandomCartaDer()
+    private Vector3 ObtenerPosicionMesa(int indiceMesa, float zActual)
     {
-        
-        int pos=Random.Range(10,20);
-        while (baraja[pos].gameObject.activeInHierarchy || baraja[pos].Usada)
+        if (indiceMesa < 4)
         {
-            pos=Random.Range(10,20);
+            return new Vector3(-2f * (4 - indiceMesa), -2f, zActual);
         }
-        
-
-        return baraja[pos];
+        return new Vector3(2f * (4 - (indiceMesa - 4)), -2f, zActual);
     }
-    static void RellenarHuecos(int HuecoIzq1,int HuecoIzq2, int HuecoDer1,int HuecoDer2)
+
+    private void MostrarCartasIniciales()
     {
-
-        //Rellenar Mano derecha
-        Carta der1=SeleccionRandomCartaDer();
-        if (der1!=null && HuecoDer1!=-1)
+        for (int i = 0; i < 4; i++)
         {
-            der1.gameObject.SetActive(true);
-            der1.transform.position=new Vector3(2*(4-(HuecoDer1-4)),-2,der1.transform.position.z);
-            juego[HuecoDer1]=der1;
-            //numEnBaraja--;
-            //cartasUseManoDer++;
+            RellenarHueco(i, false);
         }
-
-        Carta der2=SeleccionRandomCartaDer();
-        if (der2!=null && HuecoDer2!=-1)
+        for (int i = 4; i < 8; i++)
         {
-            der2.gameObject.SetActive(true);
-            der2.transform.position=new Vector3(2*(4-(HuecoDer2-4)),-2,der2.transform.position.z);
-            juego[HuecoDer2]=der2;
-            //numEnBaraja--;
-            //cartasUseManoDer++;
-        }
-        //Rellenar Mano izquierda
-        Carta izq1=SeleccionRandomCartaIzq();
-
-        if (izq1!=null && HuecoIzq1!=-1)
-        {
-            izq1.gameObject.SetActive(true);
-            izq1.transform.position=new Vector3(-2*(4-HuecoIzq1),-2,izq1.transform.position.z);
-            juego[HuecoIzq1]=izq1;
-            //numEnBaraja--;
-            //cartasUseManoIzq++;
-        }
-        Carta izq2=SeleccionRandomCartaIzq();
-
-        if (izq2!=null && HuecoIzq2!=-1)
-        {
-            izq2.gameObject.SetActive(true);
-            izq2.transform.position=new Vector3(-2*(4-HuecoIzq2),-2,izq2.transform.position.z);
-            juego[HuecoIzq2]=izq2;
-            //numEnBaraja--;
-            //cartasUseManoIzq++;
+            RellenarHueco(i, true);
         }
     }
-    
-    void QuitarUso(int izq)
+
+    private void RellenarHueco(int indiceMesa, bool esDiestro)
     {
-        if (izq == -1)
+        if (indiceMesa < 0 || indiceMesa >= juego.Length) return;
+
+        Carta nueva = SeleccionarCartaAleatoria(esDiestro);
+        if (nueva != null)
         {
-            for (int i=0;i<20;i++)
-        {
-            if (!baraja[i].gameObject.activeInHierarchy)
-            {
-                baraja[i].Usada=false;
-            }
-           
+            nueva.gameObject.SetActive(true);
+            nueva.transform.position = ObtenerPosicionMesa(indiceMesa, nueva.transform.position.z);
+            juego[indiceMesa] = nueva;
         }
-        }else if (izq==0)
+    }
+
+    private Carta SeleccionarCartaAleatoria(bool esDiestro)
+    {
+        List<Carta> disponibles = ObtenerCartasDisponibles(esDiestro);
+
+        if (disponibles.Count == 0)
         {
-            for (int i=0;i<20;i++)
-        {
-            if (!baraja[i].gameObject.activeInHierarchy && !baraja[i].esDiestro)
-            {
-                baraja[i].Usada=false;
-            }
-           
+            ReciclarDescartes(esDiestro);
+            disponibles = ObtenerCartasDisponibles(esDiestro);
         }
-        }else if (izq==1)
+
+        if (disponibles.Count == 0)
         {
-           for (int i=0;i<20;i++)
-        {
-            if (!baraja[i].gameObject.activeInHierarchy && baraja[i].esDiestro)
-            {
-                baraja[i].Usada=false;
-            }
-           
-        } 
+            return null;
         }
-        
+
+        return disponibles[Random.Range(0, disponibles.Count)];
+    }
+
+    private List<Carta> ObtenerCartasDisponibles(bool esDiestro)
+    {
+        List<Carta> disponibles = new List<Carta>();
+        foreach (Carta c in baraja)
+        {
+            if (c.esDiestro == esDiestro && !c.gameObject.activeInHierarchy && !c.Usada)
+            {
+                disponibles.Add(c);
+            }
+        }
+        return disponibles;
+    }
+
+    private void ReciclarDescartes(bool esDiestro)
+    {
+        foreach (Carta c in baraja)
+        {
+            if (c.esDiestro == esDiestro && !c.gameObject.activeInHierarchy)
+            {
+                c.Usada = false;
+            }
+        }
+    }
+
+    private void ActualizarContadoresVisuales()
+    {
+        int enBaraja = 0;
+        int enDescartes = 0;
+
+        foreach (Carta c in baraja)
+        {
+            if (!c.gameObject.activeInHierarchy)
+            {
+                if (c.Usada) enDescartes++;
+                else enBaraja++;
+            }
+        }
+
+        if (BarajaVista != null) BarajaVista.ActualizarNumBaraja(enBaraja);
+        if (PilaDescartes != null) PilaDescartes.ActualizarNumBaraja(enDescartes);
     }
 
     public void IniciarTurno()
     {
-        turnoIniciado=true;
-        Carta cartaIzq1=null;
-        Carta cartaIzq2=null;
-        Carta cartaDer1=null;
-        Carta cartaDer2=null;
-        
-        //if (posManoDer!=-1 && posManoIzq != -1)
-        //{
-        if (posManoIzq1!=-1)
+        if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
         {
-            cartaIzq1 = juego[posManoIzq1];
-            
+            return;
         }
-        if (posManoIzq2!=-1)
-        {
-            cartaIzq2 = juego[posManoIzq2];
-        }
-        if (posManoDer1!=-1)
-        {
-            cartaDer1 = juego[posManoDer1];
-        }
-        if (posManoDer2!=-1)
-        {
-            cartaDer2 = juego[posManoDer2];
-        }
-          
-                
-            GestorCombate.Instance.EjecutarTurnoJugador(cartaIzq1,cartaIzq2, cartaDer1,cartaDer2);
 
-            if (GestorCombate.Instance.combateTerminado)
-            {
-                return;
-            }
-            
-            turnoIniciado = false;
-        /*cartaDer.Usada=true;
-        cartaIzq.Usada=true;
-        cartaDer.enMano=false;
-        cartaIzq.enMano=false;
-        cartaDer.gameObject.SetActive(false);
-        cartaIzq.gameObject.SetActive(false);
-        cantidad-=2;*/
-        if (posManoIzq1!=-1)
+        List<Carta> cartasIzq = RecogerCartasEnManos(posManosIzq);
+        List<Carta> cartasDer = RecogerCartasEnManos(posManosDer);
+
+        GestorCombate.Instance.EjecutarTurnoJugador(cartasIzq, cartasDer);
+
+        if (GestorCombate.Instance.combateTerminado)
         {
-            cartaIzq1.Usada=true;
-            cartaIzq1.enMano=false;
-            cartaIzq1.gameObject.SetActive(false);
-            numEnBaraja--;
-            cartasUseManoIzq++;
+            return;
         }
-         if (posManoIzq2!=-1)
-        {
-            cartaIzq2.Usada=true;
-            cartaIzq2.enMano=false;
-            cartaIzq2.gameObject.SetActive(false);
-            numEnBaraja--;
-            cartasUseManoIzq++;
-        }
-        if (posManoDer1!=-1)
-        {
-            cartaDer1.Usada=true;
-            cartaDer1.enMano=false;
-            cartaDer1.gameObject.SetActive(false);
-            numEnBaraja--;
-            cartasUseManoDer++;
-        }
-        if (posManoDer2!=-1)
-        {
-            cartaDer2.Usada=true;
-            cartaDer2.enMano=false;
-            cartaDer2.gameObject.SetActive(false);
-            numEnBaraja--;
-            cartasUseManoDer++;
-        }
-        if (numEnBaraja==0)
-        {
-            QuitarUso(-1);
-            numEnBaraja=12;
-            cartasUseManoDer=0;
-            cartasUseManoDer=0;
-        }
-        else if (numEnBaraja<0)
-        {
-            QuitarUso(-1);
-            numEnBaraja=11;
-            cartasUseManoDer=0;
-            cartasUseManoDer=0;
-        }
-        if (cartasUseManoDer>6)
-        {
-            QuitarUso(1);
-            numEnBaraja+=cartasUseManoDer;
-            cartasUseManoDer=0;
-        }
-        if (cartasUseManoIzq>6)
-        {
-            QuitarUso(0);
-            numEnBaraja+=cartasUseManoIzq;
-            cartasUseManoIzq=0;
-        }
-            //if((cartasUseManoIzq)<6 && (cartasUseManoDer)<6){
-        RellenarHuecos(posManoIzq1,posManoIzq2,posManoDer1, posManoDer2);
-            //}
-            posManoDer1=-1;
-            posManoDer2=-1;
-            posManoIzq1=-1;
-            posManoIzq2=-1;
-            cartaTurno=0;
-            InicioRonda=true;
-            Debug.Log("Faltan:" + cantidad + "Cartas");
-        //}
+
+        DescartarYRellenarManos(posManosIzq, false);
+        DescartarYRellenarManos(posManosDer, true);
+
+        cartaTurno = 0;
+        LiberarTodasLasManos();
+        ActualizarContadoresVisuales();
     }
-    
+
+    private List<Carta> RecogerCartasEnManos(int[] posicionesManos)
+    {
+        List<Carta> resultado = new List<Carta>();
+        for (int i = 0; i < posicionesManos.Length; i++)
+        {
+            int indiceMesa = posicionesManos[i];
+            if (indiceMesa != -1 && juego[indiceMesa] != null)
+            {
+                resultado.Add(juego[indiceMesa]);
+            }
+        }
+        return resultado;
+    }
+
+    private void DescartarYRellenarManos(int[] posicionesManos, bool esDiestro)
+    {
+        for (int i = 0; i < posicionesManos.Length; i++)
+        {
+            int indiceMesa = posicionesManos[i];
+            if (indiceMesa != -1)
+            {
+                Carta usada = juego[indiceMesa];
+                usada.Usada = true;
+                usada.enMano = false;
+                usada.gameObject.SetActive(false);
+
+                RellenarHueco(indiceMesa, esDiestro);
+                posicionesManos[i] = -1;
+            }
+        }
+    }
+
+    private void LiberarTodasLasManos()
+    {
+        foreach (Tablero mano in manosRegistradas)
+        {
+            if(mano != null)
+               mano.LiberarMano();
+        }
+    }
 }
