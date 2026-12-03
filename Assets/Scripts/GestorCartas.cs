@@ -37,7 +37,7 @@ public class GestorCartas : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
-            return;
+            return; 
         }
         Instance = this;
     }
@@ -119,15 +119,26 @@ public class GestorCartas : MonoBehaviour
     private void InicializarBaraja()
     {
         baraja.Clear();
-        CrearGrupoCartas(cartaDefensa, 6, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)");
-        CrearGrupoCartas(cartaEstado, 4, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)");
-        CrearGrupoCartas(cartaDaño, 6, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)");
-        CrearGrupoCartas(cartaCura, 4, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)");
+        if(GestorCombate.indiceEnemigoActual < 1){
+            Debug.Log("Primera baraja");
+            CrearGrupoCartas(cartaDefensa, 6,0, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)");
+            CrearGrupoCartas(cartaEstado, 4,0, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)");
+            CrearGrupoCartas(cartaDaño, 6,0, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)");
+            CrearGrupoCartas(cartaCura, 4,0, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)");
+        }
+        else{
+            Debug.Log("Cambio de baraja");
+            CrearGrupoCartas(cartaDefensa, 6,1, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)");
+            CrearGrupoCartas(cartaEstado, 4,1, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)");
+            CrearGrupoCartas(cartaDaño, 6,1, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)");
+            CrearGrupoCartas(cartaCura, 4,1, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)");
+        }
     }
 
     private void CrearGrupoCartas(
         GameObject prefab,
         int total,
+        int limiteP,
         string nombrePesada,
         string tipoPesada,
         float bonusPoderPesada,
@@ -141,7 +152,7 @@ public class GestorCartas : MonoBehaviour
             GameObject objetoCarta = Instantiate(prefab);
             Carta carta = objetoCarta.GetComponent<Carta>();
 
-            if (i < 1)
+            if (i < limiteP)
             {
                 carta.nombre = nombrePesada;
                 carta.tipo = tipoPesada;

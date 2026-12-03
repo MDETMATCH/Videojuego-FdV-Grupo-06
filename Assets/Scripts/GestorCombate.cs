@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class GestorCombate : MonoBehaviour
 {
     public static GestorCombate Instance { get; private set; } //get permite que otros lean, private set hace que solo GestorCombate pueda modificar GestorCombate.Instance
-    private static int indiceEnemigoActual = 0;
+    public static int indiceEnemigoActual = 0;
     
     public bool esTurnoJugador = true;
     public bool combateTerminado = false;
