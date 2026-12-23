@@ -15,6 +15,8 @@ public class GestorCombate : MonoBehaviour
     private bool sinergDC = false;
     private bool sinergEC = false;
 
+    public MenuInicio menuI;
+ 
     public PlayerScript jugador;
     public EnemyScript[] enemigos;
     [HideInInspector] public EnemyScript enemigo;
@@ -32,6 +34,9 @@ public class GestorCombate : MonoBehaviour
 
     void Start()
     {
+        if(menuI.nuevaPartida){
+            menuI.menuInicio.SetActive(false);
+        }
         ActivarEnemigoActual();
         jugador.Inicializar();
         enemigo.Inicializar();
