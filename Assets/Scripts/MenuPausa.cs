@@ -7,7 +7,8 @@ public class MenuPausa : MonoBehaviour
     public GameObject menuPausa;
     public GameObject botonPausa;
     public GameObject menuInicio;
-    public bool juegoPausado = false;
+    public static bool juegoPausado = false;
+    public bool ajustes = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is create
 
     // Update is called once per frame
@@ -34,20 +35,37 @@ public class MenuPausa : MonoBehaviour
         juegoPausado = true;
     }
 
+    public void Ajustes(){
+        menuInicio.SetActive(false);
+        menuPausa.SetActive(true);
+        Time.timeScale = 0;
+        ajustes = true;
+    }
+
     public void Reanudar()
     {
+        if(ajustes){
+            menuPausa.SetActive(false);
+            botonPausa.SetActive(true);
+            menuInicio.SetActive(true);
+            ajustes = false;
+        }
+        else{
         menuPausa.SetActive(false);
-         botonPausa.SetActive(true);
+        botonPausa.SetActive(true);
         Time.timeScale = 1;
         juegoPausado = false;
+        }
     }
 
     public void salir()
     {
+        
         menuPausa.SetActive(false);
         botonPausa.SetActive(true);
         menuInicio.SetActive(true);
         Time.timeScale = 0;
+        ajustes = false;
     }
 
 }

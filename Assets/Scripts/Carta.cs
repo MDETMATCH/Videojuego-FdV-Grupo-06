@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Carta : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class Carta : MonoBehaviour
 
     void OnMouseDown()
     {
+        if(MenuPausa.juegoPausado) return;
         if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
         {
             return;

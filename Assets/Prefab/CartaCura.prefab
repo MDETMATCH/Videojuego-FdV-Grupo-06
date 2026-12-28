@@ -251,7 +251,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.04, y: 0.039999995, z: 0.2}
+  m_Size: {x: 0.05, y: 0.05, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6925444413353281005
 MonoBehaviour:
@@ -265,14 +265,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469cc085b3339b947839dfac1f2af2dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carta
-  enMano: 0
   tipo: Cura
-  mano: D
-  cartaSel: 0
   poder: 10
+  peso: 0
   esDiestro: 1
-  nombre: 
   textoCarta: {fileID: 5091054894998130561}
+  desSelecCarta: 1
+  nombre: 
+  enMano: 0
+  cartaSel: 0
   Usada: 0
 --- !u!1 &2412295369894372888
 GameObject:
