@@ -369,12 +369,9 @@ public class GestorCartas : MonoBehaviour
         List<Carta> cartasDer = RecogerCartasEnManos(posManosDer);
 
         GestorCombate.Instance.EjecutarTurnoJugador(cartasIzq, cartasDer);
-
-        if (GestorCombate.Instance.combateTerminado)
-        {
-            return;
-        }
-
+    }
+    public void FinalizarTurnoCartas()
+    {
         DescartarYRellenarManos(posManosIzq, false);
         DescartarYRellenarManos(posManosDer, true);
 

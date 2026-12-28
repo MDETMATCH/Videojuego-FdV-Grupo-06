@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,7 +10,11 @@ public class GestorCombate : MonoBehaviour
     
     public bool esTurnoJugador = true;
     public bool combateTerminado = false;
-
+    
+    [Header("Tiempos del Turno")]
+    public float tiempoEntreAcciones = 0.8f;
+    public float tiempoFinCombate = 1f;
+    
     private bool sinergDD = false;
     private bool sinergED = false;
     private bool sinergDC = false;
@@ -102,17 +107,27 @@ public class GestorCombate : MonoBehaviour
             return;
         }
 
+        StartCoroutine(EjecutarTurnoRutina(cartasIzq, cartasDer));
+    }
+
+    private IEnumerator EjecutarTurnoRutina(List<Carta> cartasIzq, List<Carta> cartasDer)
+    {
         esTurnoJugador = false;
         GestorCartas.Instance.LimpiarPenalizacionesTurno();
-        enemigo.AplicarEfectoEstado();
-        if (ComprobarFinCombate()) return;
+        if (enemigo.estado)
+        {
+            enemigo.AplicarEfectoEstado();
+            if (ComprobarFinCombate()) yield break;
+            yield return new WaitForSeconds(tiempoEntreAcciones);
+        }
 
         ComprobarSinergias(cartasIzq, cartasDer);
 
         foreach (Carta cartaIzq in cartasIzq)
         {
             EjecutarCartaIzquierda(cartaIzq);
-            if (ComprobarFinCombate()) return;
+            if (ComprobarFinCombate()) yield break;
+            yield return new WaitForSeconds(tiempoEntreAcciones);
         }
 
         float reduccionDano = sinergDD ? 10f : 0f;
@@ -121,16 +136,20 @@ public class GestorCombate : MonoBehaviour
             Debug.Log("Sinergia de Tenedor y Plato activada: el enemigo hace 10 menos de daño");
         }
         enemigo.EjecutarAccion(jugador, reduccionDano);
-        if (ComprobarFinCombate()) return;
+        if (ComprobarFinCombate()) yield break;
+        yield return new WaitForSeconds(tiempoEntreAcciones);
 
         foreach (Carta cartaDer in cartasDer)
         {
             EjecutarCartaDerecha(cartaDer);
-            if (ComprobarFinCombate()) return;
+            if (ComprobarFinCombate()) yield break;
+            yield return new WaitForSeconds(tiempoEntreAcciones);
+
         }
 
         enemigo.DecidirSiguienteAccion();
         RegistrarEstadoTurno();
+        GestorCartas.Instance.FinalizarTurnoCartas();
         esTurnoJugador = true;
     }
 
@@ -228,7 +247,11 @@ public class GestorCombate : MonoBehaviour
     private void FinalizarCombate(bool victoria)
     {
         combateTerminado = true;
+        StartCoroutine(FinalizarCombateRutina(victoria));
+    }
 
+    private IEnumerator FinalizarCombateRutina(bool victoria)
+    {
         if (victoria)
         {
             indiceEnemigoActual++;
@@ -248,6 +271,7 @@ public class GestorCombate : MonoBehaviour
             indiceEnemigoActual = 0;
         }
 
+        yield return new WaitForSeconds(tiempoFinCombate);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
