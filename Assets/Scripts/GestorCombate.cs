@@ -34,8 +34,10 @@ public class GestorCombate : MonoBehaviour
 
     void Start()
     {
-        if(menuI.nuevaPartida){
+        if(MenuInicio.nuevaPartida){
+            Debug.Log("Descativar menu inicio");
             menuI.menuInicio.SetActive(false);
+            MenuInicio.nuevaPartida = false;
         }
         ActivarEnemigoActual();
         jugador.Inicializar();

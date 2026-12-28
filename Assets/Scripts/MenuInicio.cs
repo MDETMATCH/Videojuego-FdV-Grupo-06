@@ -7,19 +7,11 @@ public class MenuInicio : MonoBehaviour
 {
 
     public GameObject menuInicio;
-    public bool nuevaPartida = false;
+    public static bool nuevaPartida = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        nuevaPartida = false;
-    }
+    
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void NuevaPartida()
     {
