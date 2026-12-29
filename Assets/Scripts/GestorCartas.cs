@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GestorCartas : MonoBehaviour
@@ -10,6 +11,22 @@ public class GestorCartas : MonoBehaviour
     public GameObject cartaCura;
     public GameObject cartaDefensa;
     public GameObject cartaEstado;
+
+
+
+    public Sprite Manta;
+    public Sprite Plato;
+    public Sprite PapelAlbal;
+    public Sprite Bombilla;
+    public Sprite Mechero;
+    public Sprite CutterOx;
+    public Sprite Sarten;
+    public Sprite Tenedor;
+    public Sprite Cuchillo;
+    public Sprite Bocata;
+    public Sprite Desodorante;
+    public Sprite Macarrones;
+
 
     [Header("Visuales de Baraja")]
     public BarajaVisual BarajaVista;
@@ -121,17 +138,17 @@ public class GestorCartas : MonoBehaviour
         baraja.Clear();
         if(GestorCombate.indiceEnemigoActual < 1){
             Debug.Log("Primera baraja");
-            CrearGrupoCartas(cartaDefensa, 6,0, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)");
-            CrearGrupoCartas(cartaEstado, 4,0, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)");
-            CrearGrupoCartas(cartaDaño, 6,0, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)");
-            CrearGrupoCartas(cartaCura, 4,0, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)");
+            CrearGrupoCartas(cartaDefensa, 6,0, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)",Manta , Plato, PapelAlbal);
+            CrearGrupoCartas(cartaEstado, 4,0, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)", Bombilla, Mechero, CutterOx);
+            CrearGrupoCartas(cartaDaño, 6,0, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)", Sarten, Tenedor, Cuchillo);
+            CrearGrupoCartas(cartaCura, 4,0, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)", Macarrones, Desodorante, Bocata);
         }
         else{
             Debug.Log("Cambio de baraja");
-            CrearGrupoCartas(cartaDefensa, 6,1, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)");
-            CrearGrupoCartas(cartaEstado, 4,1, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)");
-            CrearGrupoCartas(cartaDaño, 6,1, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)");
-            CrearGrupoCartas(cartaCura, 4,1, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)");
+            CrearGrupoCartas(cartaDefensa, 6,1, "Manta", "Defensa2", 5f, "Plato", 3, "Papel Albal", "(De)",Manta , Plato, PapelAlbal);
+            CrearGrupoCartas(cartaEstado, 4,1, "Bombilla", "Estado2", 0f, "Mechero", 2, "Cutter Ox", "(E)", Bombilla, Mechero, CutterOx);
+            CrearGrupoCartas(cartaDaño, 6,1, "sarten", "Daño2", 5f, "Tenedor", 3, "Cuchillo", "(D)", Sarten, Tenedor, Cuchillo);
+            CrearGrupoCartas(cartaCura, 4,1, "Macarrones con tomate", "Cura2", 5f, "Desodorante", 2, "Bocata BQ", "(C)", Macarrones, Desodorante, Bocata);
         }
     }
 
@@ -145,10 +162,14 @@ public class GestorCartas : MonoBehaviour
         string nombreA,
         int limiteA,
         string nombreB,
-        string etiqueta)
+        string etiqueta,
+        Sprite imagenPesada,
+        Sprite imagenA,
+        Sprite imagenB)
     {
         for (int i = 0; i < total; i++)
         {
+            Vector2 tamanoCarta=new Vector2(40,65);
             GameObject objetoCarta = Instantiate(prefab);
             Carta carta = objetoCarta.GetComponent<Carta>();
 
@@ -158,14 +179,17 @@ public class GestorCartas : MonoBehaviour
                 carta.tipo = tipoPesada;
                 carta.poder = carta.poder * 2f + bonusPoderPesada;
                 carta.peso++;
+                objetoCarta.GetComponent<SpriteRenderer>().sprite=imagenPesada;
             }
             else if (i < limiteA)
             {
                 carta.nombre = nombreA;
+                objetoCarta.GetComponent<SpriteRenderer>().sprite=imagenA;
             }
             else
             {
                 carta.nombre = nombreB;
+                objetoCarta.GetComponent<SpriteRenderer>().sprite=imagenB;
             }
 
             ConfigurarTextoCarta(carta, etiqueta);
