@@ -8,9 +8,28 @@ public class AudioManager : MonoBehaviour
     public AudioMixer musicMixer;
     public AudioMixer soundMixer;
 
-    private AudioSource mAudioSource;
+    public AudioSource mAudioSource;
 
     public AudioClip click;
+    public AudioClip atras;
+    public AudioClip seleccionar;
+    public AudioClip colocar;
+    public AudioClip atacar;
+    public AudioClip cura;
+    public AudioClip defender;
+    public AudioClip quemar;
+    public AudioClip cutter;
+    public AudioClip bombilla;
+    public AudioClip E_ataque;
+    public AudioClip E_cura;
+    public AudioClip quitar_mana;
+    public AudioClip quitar_manoD;
+    public AudioClip quitar_manoI;
+    public AudioClip sinergiaDA;
+    public AudioClip sinergiaEA;
+    public AudioClip sinergiaDC;
+    public AudioClip sinergiaEC;
+    public AudioClip latidos;
 
     private void Awake()
     {
@@ -60,5 +79,84 @@ public class AudioManager : MonoBehaviour
     public void PlayClick()
     {
         mAudioSource.PlayOneShot(click);
+    }
+
+    public void PlayAtras()
+    {
+        mAudioSource.PlayOneShot(atras);
+    }
+
+    public void PlaySeleccionar()
+    {
+        mAudioSource.PlayOneShot(seleccionar);
+    }
+
+    public void PlayColocar(){
+        mAudioSource.PlayOneShot(colocar);
+    }
+
+    public void PlayAtacar(){
+        mAudioSource.PlayOneShot(atacar);
+    }
+
+    public void PlayCura(){
+        mAudioSource.PlayOneShot(cura);
+    }
+
+    public void PlayDefender(){
+        mAudioSource.PlayOneShot(defender);
+    }
+
+    public void PlayQuemar(){
+        mAudioSource.PlayOneShot(quemar);
+    }
+
+    public void PlayCutter(){
+        mAudioSource.PlayOneShot(cutter);
+    }
+
+    public void PlayBombilla(){
+        mAudioSource.PlayOneShot(bombilla);
+    }
+
+    public void PlayEataque(){
+        mAudioSource.PlayOneShot(E_ataque);
+    }
+    
+    public void PlayEcura(){
+        mAudioSource.PlayOneShot(E_cura);
+    }
+
+    public void PlayQuitarmana(){
+        mAudioSource.PlayOneShot(quitar_mana);
+    }
+
+    public void PlayQuitarmanoD(){
+        mAudioSource.PlayOneShot(quitar_manoD);
+    }
+
+    public void PlayQuitarmanoI(){
+        mAudioSource.PlayOneShot(quitar_manoI);
+    }
+
+    public void PlaySinergiaDA(){
+        mAudioSource.PlayOneShot(sinergiaDA);
+    }
+
+    public void PlaySinergiaEA(){
+        mAudioSource.PlayOneShot(sinergiaEA);
+    }
+
+    public void PlaySinergiaDC(){
+        mAudioSource.PlayOneShot(sinergiaDC);
+    }
+
+    public void PlaySinergiaEC(){
+        mAudioSource.PlayOneShot(sinergiaEC);
+    }
+
+    public void PlayLatidos(){
+        mAudioSource.clip = latidos;
+        mAudioSource.Play();
     }
 }

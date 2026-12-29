@@ -5,9 +5,9 @@ public class Defensa : MonoBehaviour
 {
     public TextMeshProUGUI textoDef;
 
-    void Start()
+    void Awake()
     {
-        gameObject.SetActive(false);
+        gameObject.SetActive(true);
     }
 
     public void ActualizarDefensa(float numDef)
@@ -17,5 +17,6 @@ public class Defensa : MonoBehaviour
             textoDef.text = Mathf.RoundToInt(numDef).ToString();
         }
         gameObject.SetActive(numDef > 0f);
+       
     }
 }

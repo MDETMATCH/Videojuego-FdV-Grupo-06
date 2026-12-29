@@ -39,7 +39,7 @@ public class GestorCombate : MonoBehaviour
 
     void Start()
     {
-        if(MenuInicio.nuevaPartida){
+        if(MenuInicio.nuevaPartida || indiceEnemigoActual > 0){
             Debug.Log("Descativar menu inicio");
             menuI.menuInicio.SetActive(false);
             MenuInicio.nuevaPartida = false;
@@ -113,9 +113,11 @@ public class GestorCombate : MonoBehaviour
     private IEnumerator EjecutarTurnoRutina(List<Carta> cartasIzq, List<Carta> cartasDer)
     {
         esTurnoJugador = false;
+        AudioManager.instance.mAudioSource.Stop();
         GestorCartas.Instance.LimpiarPenalizacionesTurno();
         if (enemigo.estado)
         {
+            AudioManager.instance.PlayQuemar();
             enemigo.AplicarEfectoEstado();
             if (ComprobarFinCombate()) yield break;
             yield return new WaitForSeconds(tiempoEntreAcciones);
@@ -133,6 +135,7 @@ public class GestorCombate : MonoBehaviour
         float reduccionDano = sinergDD ? 10f : 0f;
         if (sinergDD)
         {
+            AudioManager.instance.PlaySinergiaDA();
             Debug.Log("Sinergia de Tenedor y Plato activada: el enemigo hace 10 menos de daño");
         }
         enemigo.EjecutarAccion(jugador, reduccionDano);
@@ -151,18 +154,27 @@ public class GestorCombate : MonoBehaviour
         RegistrarEstadoTurno();
         GestorCartas.Instance.FinalizarTurnoCartas();
         esTurnoJugador = true;
+        if(jugador.vidaActual < 50f){
+            
+            AudioManager.instance.mAudioSource.loop = true;
+            if(AudioManager.instance.mAudioSource.loop && !AudioManager.instance.mAudioSource.isPlaying)
+                AudioManager.instance.PlayLatidos();
+            
+        }
     }
 
     private void EjecutarCartaIzquierda(Carta cartaIzq)
     {
         if (cartaIzq.tipo == "Defensa")
         {
+            AudioManager.instance.PlayDefender();
             float cantidadDefensa = Random.Range(5, 11);
             jugador.Defender(cantidadDefensa);
             Debug.Log("El jugador se protege con " + cantidadDefensa);
         }
         else if (cartaIzq.tipo == "Defensa2")
         {
+            AudioManager.instance.PlayDefender();
             float cantidadDefensa = Random.Range(15, 26);
             jugador.Defender(cantidadDefensa);
             Debug.Log("El jugador se protege con " + cantidadDefensa);
@@ -172,9 +184,15 @@ public class GestorCombate : MonoBehaviour
             float danoEstado = cartaIzq.poder;
             if (sinergEC)
             {
+                AudioManager.instance.PlaySinergiaEC();
                 danoEstado += 5f;
                 enemigo.danoEstadoExtra = 5f;
                 Debug.Log("Sinergia Mechero y Desodorante activada: Lanzallamas casero (+5 daño de estado)");
+            }
+            else if(cartaIzq.nombre == "Mechero")
+                AudioManager.instance.PlayQuemar();
+            else{
+                AudioManager.instance.PlayCutter();
             }
             enemigo.RecibirDano(danoEstado);
             enemigo.AplicarEstado();
@@ -182,6 +200,7 @@ public class GestorCombate : MonoBehaviour
         }
         else if (cartaIzq.tipo == "Estado2")
         {
+            AudioManager.instance.PlayBombilla();
             float danoEstado = cartaIzq.poder;
             enemigo.RecibirDano(danoEstado);
             enemigo.AplicarEstado();
@@ -196,14 +215,21 @@ public class GestorCombate : MonoBehaviour
             float danoCalculado = Random.Range(15, 21);
             if (sinergED)
             {
+                 AudioManager.instance.PlaySinergiaEA();
                 danoCalculado += 10f;
                 Debug.Log("Sinergia Cuchillo y Cutter activada: doble corte (+10 de daño)");
             }
+            else
+            {
+                AudioManager.instance.PlayAtacar();
+            }
+            
             enemigo.RecibirDano(danoCalculado);
             Debug.Log("El jugador realiza " + danoCalculado + " de daño al enemigo");
         }
         else if (cartaDer.tipo == "Daño2")
         {
+            AudioManager.instance.PlayAtacar();
             float danoCalculado = Random.Range(35, 45);
             enemigo.RecibirDano(danoCalculado);
             Debug.Log("El jugador realiza " + danoCalculado + " de daño al enemigo");
@@ -213,14 +239,20 @@ public class GestorCombate : MonoBehaviour
             float curacion = cartaDer.poder;
             if (sinergDC)
             {
+                 AudioManager.instance.PlaySinergiaDC();
                 curacion += 10f;
                 Debug.Log("Sinergia Papel Albal y Bocata BQ activada: recibes +10 de curación");
             }
+            else{
+                AudioManager.instance.PlayCura();
+            }
+            
             jugador.Curar(curacion);
             Debug.Log("El jugador se cura " + curacion);
         }
         else if (cartaDer.tipo == "Cura2")
         {
+            AudioManager.instance.PlayCura();
             float curacion = cartaDer.poder;
             jugador.Curar(curacion);
             Debug.Log("El jugador se cura " + curacion);

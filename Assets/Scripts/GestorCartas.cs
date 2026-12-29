@@ -87,6 +87,7 @@ public class GestorCartas : MonoBehaviour
 
     public void AplicarPenalizacionPeso(int cantidad)
     {
+        AudioManager.instance.PlayQuitarmana();
         penalizacionPeso += cantidad;
         maximoCartasUso = Mathf.Max(1, pesoMaximoBase - penalizacionPeso);
         Debug.Log("Penalización activa: tu peso máximo para el próximo turno es " + maximoCartasUso);
@@ -233,6 +234,7 @@ public class GestorCartas : MonoBehaviour
 
     public bool EnviarMano(bool manoDer, int numMano)
     {
+        
         int indiceSeleccionada = BuscarIndiceCartaSeleccionada();
         if (indiceSeleccionada == -1)
         {
@@ -248,6 +250,13 @@ public class GestorCartas : MonoBehaviour
         int costeCarta = (carta.peso == 1) ? 2 : 1;
         if (cartaTurno + costeCarta > maximoCartasUso)
         {
+            if(carta.esDiestro){
+                AudioManager.instance.PlayQuitarmanoD();
+            }
+            else
+            {
+                AudioManager.instance.PlayQuitarmanoI();
+            }
             return false;
         }
 
@@ -258,7 +267,7 @@ public class GestorCartas : MonoBehaviour
             Debug.LogWarning("numMano fuera de rango en Tablero: " + numMano);
             return false;
         }
-
+        AudioManager.instance.PlayColocar();
         carta.transform.position = ObtenerPosicionMano(manoDer, numMano, carta.transform.position.z);
         carta.enMano = true;
         carta.cartaSel = false;
@@ -384,6 +393,7 @@ public class GestorCartas : MonoBehaviour
 
     public void IniciarTurno()
     {
+        AudioManager.instance.PlayClick();
         if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
         {
             return;

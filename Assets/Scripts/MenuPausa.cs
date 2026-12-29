@@ -29,6 +29,7 @@ public class MenuPausa : MonoBehaviour
 
     public void Pausar()
     {
+        AudioManager.instance.PlayClick();
         menuPausa.SetActive(true);
         botonPausa.SetActive(false);
         Time.timeScale = 0;
@@ -36,6 +37,7 @@ public class MenuPausa : MonoBehaviour
     }
 
     public void Ajustes(){
+        AudioManager.instance.PlayClick();
         menuInicio.SetActive(false);
         menuPausa.SetActive(true);
         Time.timeScale = 0;
@@ -44,6 +46,7 @@ public class MenuPausa : MonoBehaviour
 
     public void Reanudar()
     {
+        AudioManager.instance.PlayClick();
         if(ajustes){
             menuPausa.SetActive(false);
             botonPausa.SetActive(true);
@@ -60,7 +63,7 @@ public class MenuPausa : MonoBehaviour
 
     public void salir()
     {
-        
+        AudioManager.instance.PlayAtras();
         menuPausa.SetActive(false);
         botonPausa.SetActive(true);
         menuInicio.SetActive(true);

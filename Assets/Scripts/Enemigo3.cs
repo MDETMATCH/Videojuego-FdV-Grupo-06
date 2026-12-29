@@ -18,7 +18,7 @@ public class Enemigo3 : EnemyScript
         }
 
         OcultarIntenciones();
-        accionActual = Random.Range(0, 10);
+        accionActual = Random.Range(10, 11);
 
         if (accionActual < 6)
         {

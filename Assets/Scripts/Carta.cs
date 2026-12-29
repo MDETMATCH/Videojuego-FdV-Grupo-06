@@ -21,7 +21,9 @@ public class Carta : MonoBehaviour
 
     void OnMouseDown()
     {
+        
         if(MenuPausa.juegoPausado) return;
+        AudioManager.instance.PlaySeleccionar();
         if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)
         {
             return;

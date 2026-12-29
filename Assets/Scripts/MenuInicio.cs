@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using System.Collections;
 
 
 public class MenuInicio : MonoBehaviour
@@ -14,6 +16,7 @@ public class MenuInicio : MonoBehaviour
 
     public void NuevaPartida()
     {
+        AudioManager.instance.PlayClick();
         menuInicio.SetActive(false);
         Time.timeScale = 1;
         nuevaPartida = true;
@@ -22,12 +25,15 @@ public class MenuInicio : MonoBehaviour
 
     public void Continuar()
     {
+        AudioManager.instance.PlayClick();
         menuInicio.SetActive(false);
         Time.timeScale = 1;
+       
     }
 
     public void salir()
     {
+        AudioManager.instance.PlayAtras();
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
         #else 

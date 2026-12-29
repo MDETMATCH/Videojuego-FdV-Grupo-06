@@ -75,6 +75,7 @@ public class EnemyScript : MonoBehaviour
     }
     protected void AtacarJugador(PlayerScript jugador, float reduccionDano)
     {
+        AudioManager.instance.PlayEataque();
         float danoAleatorio = Random.Range(danoAtaqueMin, danoAtaqueMax);
         danoAleatorio = Mathf.Max(0f, danoAleatorio - reduccionDano);
         jugador.RecibirDano(danoAleatorio);
@@ -90,6 +91,9 @@ public class EnemyScript : MonoBehaviour
         {
             ataqueEnemigo.SetActive(true);
         }
+
+        ataqueEnemigo.SetActive(false);
+        curaEnemigo.SetActive(false);
     }
 
     public void AplicarEstado()
@@ -122,6 +126,7 @@ public class EnemyScript : MonoBehaviour
 
     public void Curar(float cantidad)
     {
+        AudioManager.instance.PlayEcura();
         vidaActual = Mathf.Clamp(vidaActual + cantidad, 0f, vidaMaxima);
         Debug.Log("El enemigo se ha curado " + cantidad + " puntos de salud");
         ActualizarVisual();

@@ -38,6 +38,7 @@ public class PlayerScript : MonoBehaviour
 
         Debug.Log("El enemigo te ha hecho " + danoRestante + " puntos de daño");
         ActualizarVisual();
+        
     }
 
     public void Curar(float cantidad)
@@ -49,8 +50,9 @@ public class PlayerScript : MonoBehaviour
 
     public void Defender(float cantidad)
     {
+        
         defensaActual += cantidad;
-        if (defensa != null) defensa.ActualizarDefensa(defensaActual);
+        defensa.ActualizarDefensa(defensaActual);
     }
 
     public void ActualizarVisual()

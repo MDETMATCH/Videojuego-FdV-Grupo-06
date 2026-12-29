@@ -23,8 +23,25 @@ public class Tablero : MonoBehaviour //Hay que cambiarle el nombre al script a M
 
         if (estaBloqueada)
         {
+            if(esDiestro){
+                AudioManager.instance.PlayQuitarmanoD();
+            }
+            else
+            {
+                AudioManager.instance.PlayQuitarmanoI();
+            }
             Debug.Log("Esta mano está bloqueada durante este turno");
             return;
+        }
+
+        if(manoOcupada){
+            if(esDiestro){
+                AudioManager.instance.PlayQuitarmanoD();
+            }
+            else
+            {
+                AudioManager.instance.PlayQuitarmanoI();
+            }
         }
 
         if (!manoOcupada)
