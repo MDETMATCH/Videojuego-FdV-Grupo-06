@@ -18,13 +18,13 @@ public class Enemigo3 : EnemyScript
         }
 
         OcultarIntenciones();
-        accionActual = Random.Range(10, 11);
+        accionActual = ElegirAccion(true);
 
-        if (accionActual < 6)
+        if (accionActual == ACCION_ATAQUE)
         {
             if (ataqueEnemigo != null) ataqueEnemigo.SetActive(true);
         }
-        else if (accionActual < 8)
+        else if (accionActual == ACCION_CURA)
         {
             if (curaEnemigo != null) curaEnemigo.SetActive(true);
         }
@@ -37,6 +37,8 @@ public class Enemigo3 : EnemyScript
 
     public override void EjecutarAccion(PlayerScript jugador, float reduccionDano)
     {
+        if (jugador != null) jugadorRef = jugador;
+
         if (!usarGimmick)
         {
             base.EjecutarAccion(jugador, reduccionDano);
@@ -45,11 +47,11 @@ public class Enemigo3 : EnemyScript
 
         OcultarIntenciones();
 
-        if (accionActual < 6)
+        if (accionActual == ACCION_ATAQUE)
         {
             AtacarJugador(jugador, reduccionDano);
         }
-        else if (accionActual < 8)
+        else if (accionActual == ACCION_CURA)
         {
             Curar(cantidadCura);
         }
