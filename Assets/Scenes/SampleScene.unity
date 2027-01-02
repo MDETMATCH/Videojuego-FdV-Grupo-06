@@ -1893,6 +1893,8 @@ MonoBehaviour:
   tiempoEntreAcciones: 0.8
   tiempoFinCombate: 1
   menuI: {fileID: 1831029497}
+  escena1: {fileID: 2123544271}
+  animator: {fileID: 2123544275}
   jugador: {fileID: 1589464541}
   enemigos:
   - {fileID: 1477855142}
@@ -6738,7 +6740,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1886096948861285246, guid: ad00012e4c1540b40921253008ddc4ae, type: 3}
+  m_Sprite: {fileID: -1886096948861285246, guid: c545f61f585198e42a5fbd6a91ec29f1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8292,13 +8294,14 @@ GameObject:
   - component: {fileID: 2123544274}
   - component: {fileID: 2123544273}
   - component: {fileID: 2123544275}
+  - component: {fileID: 2123544276}
   m_Layer: 5
   m_Name: Escena_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2123544272
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8383,6 +8386,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2123544276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2123544271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e5eb8292c540b47a6d129c4a363ec6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimacionEscenas
 --- !u!114 &1117524780203492480 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8125588835761435227, guid: d126b91c40b04924198a88f0a4faa4be, type: 3}

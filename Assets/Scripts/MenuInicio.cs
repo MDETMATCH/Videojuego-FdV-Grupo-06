@@ -8,6 +8,7 @@ public class MenuInicio : MonoBehaviour
 {
 
     public GameObject menuInicio;
+    
     public static bool nuevaPartida = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,10 +18,10 @@ public class MenuInicio : MonoBehaviour
     public void NuevaPartida()
     {
         AudioManager.instance.PlayClick();
-        menuInicio.SetActive(false);
         Time.timeScale = 1;
         nuevaPartida = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
     }
 
     public void Continuar()

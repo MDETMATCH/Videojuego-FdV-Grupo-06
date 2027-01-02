@@ -21,6 +21,8 @@ public class GestorCombate : MonoBehaviour
     private bool sinergEC = false;
 
     public MenuInicio menuI;
+    public GameObject escena1;
+    public Animator animator;
  
     public PlayerScript jugador;
     public EnemyScript[] enemigos;
@@ -43,6 +45,9 @@ public class GestorCombate : MonoBehaviour
             Debug.Log("Descativar menu inicio");
             menuI.menuInicio.SetActive(false);
             MenuInicio.nuevaPartida = false;
+            
+            StartCoroutine(Cinematica1());
+            
         }
         ActivarEnemigoActual();
         jugador.Inicializar();
@@ -323,5 +328,14 @@ public class GestorCombate : MonoBehaviour
     private void RegistrarEstadoTurno()
     {
         Debug.Log("Vida jugador: " + jugador.vidaActual + " | Vida enemigo: " + enemigo.vidaActual);
+    }
+
+    private IEnumerator Cinematica1(){
+        escena1.SetActive(true);
+        animator.Play("Escena1");
+        
+        yield return new WaitForSeconds(7);
+            
+        escena1.SetActive(false);
     }
 }
