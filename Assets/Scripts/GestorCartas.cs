@@ -268,6 +268,14 @@ public class GestorCartas : MonoBehaviour
             return false;
         }
         AudioManager.instance.PlayColocar();
+        /*
+        Vector3 posiciondestino=ObtenerPosicionMano(manoDer, numMano, carta.transform.position.z);
+        Vector3 direccion=(posiciondestino-carta.transform.position).normalized;
+        if (Vector3.Distance(posiciondestino,carta.transform.position)>0.01f)
+        {
+            carta.transform.Translate(0.01f * direccion * Time.deltaTime);
+        }
+        */
         carta.transform.position = ObtenerPosicionMano(manoDer, numMano, carta.transform.position.z);
         carta.enMano = true;
         carta.cartaSel = false;
@@ -301,9 +309,9 @@ public class GestorCartas : MonoBehaviour
     {
         if (indiceMesa < 4)
         {
-            return new Vector3(-2f * (4 - indiceMesa), -2f, zActual);
+            return new Vector3(-2f * (4 - indiceMesa), -4.69f, zActual);
         }
-        return new Vector3(2f * (4 - (indiceMesa - 4)), -2f, zActual);
+        return new Vector3(2f * (4 - (indiceMesa - 4)), -4.69f, zActual);
     }
 
     private void MostrarCartasIniciales()

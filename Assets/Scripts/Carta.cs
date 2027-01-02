@@ -19,6 +19,8 @@ public class Carta : MonoBehaviour
     [HideInInspector] public bool cartaSel = false;
     [HideInInspector] public bool Usada = false;
 
+
+    public bool ratonEncima=false;
     void OnMouseDown()
     {
         
@@ -41,6 +43,21 @@ public class Carta : MonoBehaviour
         {
             NoSeleccionarCarta();
             Debug.Log("Deselecciono carta: " + nombre);
+        }
+    }
+
+    void OnMouseEnter()
+    {
+        transform.position -= new Vector3(0f, -0.1f, 1f);
+        ratonEncima=true;
+    }
+
+    void OnMouseExit()
+    {
+        if (ratonEncima)
+        {
+            transform.position += new Vector3(0f, -0.1f, 1f);
+            ratonEncima=false;
         }
     }
 

@@ -7,13 +7,39 @@ public class Tablero : MonoBehaviour //Hay que cambiarle el nombre al script a M
     public int numMano;
     [HideInInspector] public bool estaBloqueada = false;
 
+    public GameObject Mano;
+    public GameObject ManoBloq;
+    public bool manoPuesta;
     void Start()
     {
         manoOcupada = false;
         estaBloqueada = false;
         GestorCartas.Instance.RegistrarMano(this);
+        manoPuesta=false;
+        Mano.SetActive(false);
+        ManoBloq.SetActive(false);
     }
 
+
+    void Update()
+    {
+        if (gameObject.activeInHierarchy && !manoPuesta)
+        {
+            Mano.SetActive(true);
+            manoPuesta=true;
+        }
+
+        if (estaBloqueada)
+        {
+            Mano.SetActive(false);
+            ManoBloq.SetActive(true);
+        }
+        else
+        {
+           ManoBloq.SetActive(false);
+           Mano.SetActive(true); 
+        }
+    }
     void OnMouseDown()
     {
         if (!GestorCombate.Instance.esTurnoJugador || GestorCombate.Instance.combateTerminado)

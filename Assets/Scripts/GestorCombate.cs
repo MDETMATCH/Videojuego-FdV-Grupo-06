@@ -127,7 +127,14 @@ public class GestorCombate : MonoBehaviour
 
         foreach (Carta cartaIzq in cartasIzq)
         {
+            cartaIzq.transform.rotation=Quaternion.Euler(0f,0f,-20f);
             EjecutarCartaIzquierda(cartaIzq);
+            yield return new WaitForSeconds(0.03f);
+            cartaIzq.transform.rotation=Quaternion.Euler(0f,0f,0f);
+            yield return new WaitForSeconds(0.03f);
+            cartaIzq.transform.rotation=Quaternion.Euler(0f,0f,20f);
+            yield return new WaitForSeconds(0.03f);
+            cartaIzq.transform.rotation=Quaternion.Euler(0f,0f,0f);
             if (ComprobarFinCombate()) yield break;
             yield return new WaitForSeconds(tiempoEntreAcciones);
         }
@@ -144,10 +151,16 @@ public class GestorCombate : MonoBehaviour
 
         foreach (Carta cartaDer in cartasDer)
         {
+            cartaDer.transform.rotation=Quaternion.Euler(0f,0f,20f);
             EjecutarCartaDerecha(cartaDer);
+            yield return new WaitForSeconds(0.03f);
+            cartaDer.transform.rotation=Quaternion.Euler(0f,0f,0f);
+            yield return new WaitForSeconds(0.03f);
+            cartaDer.transform.rotation=Quaternion.Euler(0f,0f,-20f);
+            yield return new WaitForSeconds(0.03f);
+            cartaDer.transform.rotation=Quaternion.Euler(0f,0f,0f);
             if (ComprobarFinCombate()) yield break;
             yield return new WaitForSeconds(tiempoEntreAcciones);
-
         }
 
         enemigo.DecidirSiguienteAccion();
