@@ -334,7 +334,7 @@ public class GestorCombate : MonoBehaviour
         escena1.SetActive(true);
         animator.Play("Escena1");
         
-        yield return new WaitForSeconds(7);
+        yield return new WaitForSeconds(8);
             
         escena1.SetActive(false);
     }
