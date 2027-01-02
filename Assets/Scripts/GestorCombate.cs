@@ -20,6 +20,8 @@ public class GestorCombate : MonoBehaviour
     private bool sinergDC = false;
     private bool sinergEC = false;
 
+    public static int num_cinematica = 0;
+
     public MenuInicio menuI;
     public GameObject escena1;
     public Animator animator;
@@ -45,9 +47,10 @@ public class GestorCombate : MonoBehaviour
             Debug.Log("Descativar menu inicio");
             menuI.menuInicio.SetActive(false);
             MenuInicio.nuevaPartida = false;
-            
+            num_cinematica++;
+        }
+        if(num_cinematica == 1){
             StartCoroutine(Cinematica1());
-            
         }
         ActivarEnemigoActual();
         jugador.Inicializar();
@@ -231,6 +234,7 @@ public class GestorCombate : MonoBehaviour
         if (cartaDer.tipo == "Daño")
         {
             float danoCalculado = Random.Range(15, 21);
+            //float danoCalculado = Random.Range(100, 101);
             if (sinergED)
             {
                  AudioManager.instance.PlaySinergiaEA();
@@ -313,12 +317,14 @@ public class GestorCombate : MonoBehaviour
             else
             {
                 Debug.Log("Enemigo derrotado. Pasando al Enemigo " + (indiceEnemigoActual + 1));
+                num_cinematica++;
             }
         }
         else
         {
             Debug.Log("El jugador ha muerto. Reiniciando desde el Enemigo 1.");
             indiceEnemigoActual = 0;
+            num_cinematica = 0;
         }
 
         yield return new WaitForSeconds(tiempoFinCombate);
